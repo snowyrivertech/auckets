@@ -143,6 +143,7 @@ The report's Timeline section shows: a day-by-day table (arrivals, fill, told-ou
     //   // or { "kind": "lognormal", "ladderCents": 2500, "medianMultiple": 1.3, "sigma": 0.35 }
     //   "tierPreferenceMix": { "specific": 20, "this_or_worse": 60, "this_or_better": 5, "any": 15 },
     //   "tierChoice": "premium-biased",                 // or "uniform"
+    //   "preferencesFollowPrice": true,                 // highest offers anchor to the best sections (the tab's default; off here so saved runs reproduce)
     //   "autoBid": { "sharePct": 25, "capMultiplier": [1.2, 1.6] },
     //   "privateOffers": { "sharePct": 10, "thresholdMultiplier": [1.3, 2.0] }
     // }

@@ -95,6 +95,15 @@ export function formatTierPref(p: TierPreference): string {
   }
 }
 
+// The same preference in words, for screens. formatTierPref stays the CSV
+// shorthand ("front_balcony-") because parseTierPref reads it back.
+export function describeTierPref(p: TierPreference): string {
+  if (p.type === "any") return "any section";
+  const tier = p.tier.replace(/_/g, " ");
+  if (p.type === "specific") return `${tier} only`;
+  return p.type === "this_or_worse" ? `${tier} or cheaper` : `${tier} or better`;
+}
+
 export const SUBMITTED_BASE_MS = Date.UTC(2026, 0, 1);
 
 export type PoolOptions = { priceMode?: "dollars" | "cents"; label?: string };

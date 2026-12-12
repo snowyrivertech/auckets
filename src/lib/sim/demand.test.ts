@@ -32,6 +32,29 @@ describe("generatePool", () => {
     expect(realizedMixPct[2]!).toBeLessThan(55);
   });
 
+  it("preferencesFollowPrice: the higher the offer, the better the section it anchors to", () => {
+    const off = generatePool(model, ctx).offers;
+    const on = generatePool({ ...model, preferencesFollowPrice: true }, ctx).offers;
+    const tierOf = (o: (typeof on)[number]): string | undefined => ("tier" in o.tierPreference ? o.tierPreference.tier : undefined);
+    // Same crowd otherwise: sizes, arrival order, preference kinds.
+    expect(on.map((o) => [o.id, o.groupSize, o.submittedAt.getTime(), o.tierPreference.type])).toEqual(off.map((o) => [o.id, o.groupSize, o.submittedAt.getTime(), o.tierPreference.type]));
+    // Prices on the new section's ladder, at or above its floor.
+    for (const o of on) {
+      const t = tierOf(o);
+      if (t === undefined) continue;
+      const floor = ctx.floorsCents[t]!;
+      expect(o.pricePerTicketCents).toBeGreaterThanOrEqual(floor);
+      expect((o.pricePerTicketCents - floor) % 2500).toBe(0);
+    }
+    // The top offer that names a section names the best one, and no
+    // section's best offer beats the top offer of a better section.
+    const named = [...on].filter((o) => tierOf(o) !== undefined).sort((a, b) => b.pricePerTicketCents - a.pricePerTicketCents);
+    expect(tierOf(named[0]!)).toBe("premium");
+    const top = (t: string): number => Math.max(...named.filter((o) => tierOf(o) === t).map((o) => o.pricePerTicketCents));
+    expect(top("premium")).toBeGreaterThanOrEqual(top("mid"));
+    expect(top("mid")).toBeGreaterThanOrEqual(top("rear"));
+  });
+
   it("is deterministic per seed and different across seeds", () => {
     const a = generatePool(model, ctx).offers;
     const b = generatePool(model, ctx).offers;

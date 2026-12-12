@@ -145,6 +145,7 @@ export const DemandModelSchema = z.strictObject({
     })
     .optional(),
   tierChoice: z.enum(["premium-biased", "uniform"]).optional(),
+  preferencesFollowPrice: z.boolean().optional(),
   autoBid: z
     .strictObject({
       sharePct: z.number().min(0).max(100),
