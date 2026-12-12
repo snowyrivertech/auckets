@@ -10,7 +10,7 @@ import { isAtomicUnit } from "@/lib/gae/launchpad";
 import { placeInRun } from "@/lib/gae/placement";
 import type { RankedOffer, VenueRow } from "@/lib/gae/types";
 
-import { formatTierPref } from "./pool";
+import { describeTierPref } from "./pool";
 import type { PolicyRun, SimVenue } from "./types";
 import { activeRows, tierOrder, venueParitySummary } from "./venue";
 
@@ -114,7 +114,7 @@ export function buildSeatMapView(run: PolicyRun, venue: SimVenue): SeatMapView |
   ranked.forEach((o, i) => {
     const rowId = rowOfOffer.get(o.id);
     const row = rowId === undefined ? undefined : rowById.get(rowId);
-    const base = { id: o.id, offerRank: i + 1, groupSize: o.groupSize, priceCents: o.pricePerTicketCents, preference: formatTierPref(o.tierPreference) };
+    const base = { id: o.id, offerRank: i + 1, groupSize: o.groupSize, priceCents: o.pricePerTicketCents, preference: describeTierPref(o.tierPreference) };
     if (!row) {
       const why = unplacedReason.get(o.id);
       // The engine says "no_compatible_tier" for a tier the room doesn't have; the old way says it for a fan priced out.

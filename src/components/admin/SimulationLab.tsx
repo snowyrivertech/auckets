@@ -96,6 +96,7 @@ export function SimulationLab({ venues, pools, presets }: Props) {
   const [raiseRule, setRaiseRule] = useState<"fixed" | "percent">("fixed");
   const [privateShare, setPrivateShare] = useState("0");
   const [seatPrefShare, setSeatPrefShare] = useState("0");
+  const [prefsFollowPrice, setPrefsFollowPrice] = useState(true);
   const [bleacherPct, setBleacherPct] = useState("0");
   const [bleacherPrice, setBleacherPrice] = useState("40");
   const [timelineOn, setTimelineOn] = useState(false);
@@ -207,6 +208,7 @@ export function SimulationLab({ venues, pools, presets }: Props) {
                 autoBidSharePct: Number(autoBid),
                 privateSharePct: Number(privateShare),
                 seatPrefSharePct: Number(seatPrefShare),
+                preferencesFollowPrice: prefsFollowPrice,
               },
         policies,
         seeds: Number(seeds),
@@ -234,7 +236,7 @@ export function SimulationLab({ venues, pools, presets }: Props) {
         return;
       }
       const id = `run-${Date.now()}`;
-      const label = `${venueInfo?.displayName.split(" —")[0] ?? venue} · ${poolKind === "library" ? poolName : `${preset === "custom" ? "custom mix" : preset} ×${oversub}`} · ${policies.join(", ")}${timelineOn ? ` · ${windowDays}d window` : ""}`;
+      const label = `${venueInfo?.displayName.split(" —")[0] ?? venue} · ${poolKind === "library" ? poolName : `${preset === "custom" ? "custom mix" : preset} ×${oversub}`} · ${policies.join(", ")}${poolKind === "generate" && !prefsFollowPrice ? " · sections drawn apart from price" : ""}${timelineOn ? ` · ${windowDays}d window` : ""}`;
       const saved: SavedRun = { id, label, at: new Date().toLocaleTimeString(), output: json.output, reportMd: json.reportMd ?? "", offersCsv: json.offersCsv ?? {}, seatmapTxt: json.seatmapTxt ?? {}, seatMaps: json.seatMaps ?? {}, downloadsOmitted: json.downloadsOmitted ?? [], seatMapsOmitted: json.seatMapsOmitted ?? [], sectionMaps: json.sectionMaps ?? {}, requestBody: body, elapsedMs: json.elapsedMs ?? 0 };
       setRuns((cur) => [saved, ...cur].slice(0, 12));
       setCurrent(id);
@@ -462,6 +464,15 @@ export function SimulationLab({ venues, pools, presets }: Props) {
                 <TextInput id="sim-seeds" className={inputCls} inputMode="numeric" value={seeds} onChange={(e) => setSeeds(e.target.value)} mono />
               </Field>
             </div>
+            <label className="mt-3 flex items-start gap-2 font-sans text-[13px]">
+              <input type="checkbox" className="mt-0.5" checked={prefsFollowPrice} onChange={(e) => setPrefsFollowPrice(e.target.checked)} />
+              <span>
+                Fans who offer more ask for better sections
+                <span className="block text-[11px]" style={{ color: "var(--fg-faint)" }}>
+                  Off: each fan&apos;s section and price are drawn separately, so a top offer can ask for the balcony only — the engine honours that, which can look like it ignored price.
+                </span>
+              </span>
+            </label>
           </>
         )}
 

@@ -4,7 +4,7 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { runScenario } from "@/lib/sim/run";
 import { buildRoomView, buildSeatMapView, type SeatMapView } from "@/lib/sim/seatmap";
@@ -132,9 +132,9 @@ describe("SimulationSeatMap", () => {
     act(() => root.render(<SimulationSeatMap view={view()} />));
     const rows = [...container.querySelectorAll("[data-offer]")];
     expect(rows.map((r) => r.textContent)).toEqual([
-      "13$120.00premium#1 center A",
-      "22$90.00premium-#2 center B · waterfalled down",
-      "32$70.00any#2 center B",
+      "13$120.00premium only#1 center A",
+      "22$90.00premium or cheaper#2 center B · waterfalled down",
+      "32$70.00any section#2 center B",
     ]);
     expect(container.textContent).toContain("3 offers, best first");
 
@@ -143,12 +143,17 @@ describe("SimulationSeatMap", () => {
       rows[1]!.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })); // React derives onMouseEnter from mouseover
     });
     expect(container.querySelector("style")?.textContent).toContain('[data-o="1"]>b{box-shadow');
-    // Hover a seat on the map → its row in the list is marked.
+    // Hover a seat on the map → its row in the list is marked, and only the
+    // list box scrolls: scrollIntoView would scroll the page too, moving
+    // the map under the mouse (the "skipping around" Cope saw).
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
     act(() => {
       container!.querySelector('[data-o="2"]')!.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
     });
     expect((container.querySelector('[data-offer="2"]') as HTMLElement).style.background).not.toBe("transparent");
     expect((container.querySelector('[data-offer="1"]') as HTMLElement).style.background).toBe("transparent");
+    expect(scrollIntoView).not.toHaveBeenCalled();
     // The list can be hidden.
     const toggle = [...container.querySelectorAll("label")].find((l) => l.textContent?.includes("Show the offers"))!.querySelector("input")!;
     act(() => {

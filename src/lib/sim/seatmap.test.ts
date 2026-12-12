@@ -71,7 +71,7 @@ describe("buildSeatMapView", () => {
   it("lists the unseated offers with why, and says where each seated one landed", () => {
     const view = build();
     // o4 (4 @ $50, any) has nowhere to fit once the others are seated.
-    expect(view.unseated).toEqual([{ id: "o4", offerRank: 4, groupSize: 4, priceCents: 5000, preference: "any", reason: "nowhere fit" }]);
+    expect(view.unseated).toEqual([{ id: "o4", offerRank: 4, groupSize: 4, priceCents: 5000, preference: "any section", reason: "nowhere fit" }]);
     expect(view.offers.map((o) => [o.id, o.rowRank, o.rowLabel])).toEqual([
       ["o1", 1, "center A"],
       ["o2", 2, "center B"],

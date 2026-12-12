@@ -27,10 +27,20 @@ const n = (v: number): string => v.toLocaleString("en-US");
 
 export const SimulationOfferList = memo(function SimulationOfferList({ offers, unseated, totalOffers, active, onHover }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
+  // Bring the hovered seat's offer into view inside the list box only.
+  // scrollIntoView would also scroll the page, which moves the map under
+  // the mouse, which hovers a different seat, which scrolls again — the
+  // page "skipped around" (Cope, 2026-12). So set the box's scrollTop.
   useEffect(() => {
     if (active === null) return;
-    const row = boxRef.current?.querySelector<HTMLElement>(`[data-offer="${active}"]`);
-    if (typeof row?.scrollIntoView === "function") row.scrollIntoView({ block: "nearest" });
+    const box = boxRef.current;
+    const row = box?.querySelector<HTMLElement>(`[data-offer="${active}"]`);
+    if (!box || !row) return;
+    const head = box.querySelector("thead")?.getBoundingClientRect().height ?? 0;
+    const b = box.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    if (r.top < b.top + head) box.scrollTop += r.top - b.top - head;
+    else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom;
   }, [active]);
 
   if (offers.length + unseated.length > MAX_LISTED_OFFERS) {

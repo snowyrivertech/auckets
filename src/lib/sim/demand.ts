@@ -105,6 +105,29 @@ export function generatePool(model: DemandModel, ctx: DemandContext, seedOverrid
     tickets += groupSize;
   }
 
+  // Preferences follow price: hand the drawn sections back out by price, so
+  // the highest offers anchor to the best sections. Without it a fan who
+  // asked for "front balcony or cheaper" can draw the top price in the
+  // room, and the demo opens with the #1 offer in the balcony — correct
+  // engine behaviour that reads as "the engine ignored price" (Cope,
+  // 2026-12). The multiset of sections and preference kinds is unchanged;
+  // only who holds which moves. A price below its new section's floor is
+  // lifted to the floor, and every price is rounded up onto its new
+  // section's ladder (at most one step). Done after the draw and with no
+  // RNG, so with the switch off the pool is byte-identical to before.
+  if (model.preferencesFollowPrice) {
+    const step = model.priceModel.ladderCents ?? 2500;
+    const tierIdx = new Map(ctx.tierOrder.map((t, i) => [t, i]));
+    const tiers = drawn.map((d) => d.tier).sort((a, b) => tierIdx.get(a)! - tierIdx.get(b)!);
+    const byPrice = drawn.map((_, i) => i).sort((a, b) => drawn[b]!.priceCents - drawn[a]!.priceCents || a - b);
+    byPrice.forEach((idx, k) => {
+      const d = drawn[idx]!;
+      d.tier = tiers[k]!;
+      const floor = ctx.floorsCents[d.tier]!;
+      d.priceCents = floor + Math.max(0, Math.ceil((d.priceCents - floor) / step)) * step;
+    });
+  }
+
   // Arrival order is independent of everything else drawn above.
   const order = rng.shuffle(drawn.map((_, i) => i));
   const arrival = new Array<number>(drawn.length);

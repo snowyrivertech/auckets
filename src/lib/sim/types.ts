@@ -158,6 +158,10 @@ export type DemandModel = {
   // How a fan picks the tier they anchor to. "premium-biased" halves the
   // weight each tier down; "uniform" is flat.
   tierChoice?: "premium-biased" | "uniform";
+  // The higher a fan's offer, the better the section they anchor to (the
+  // drawn sections are handed out in price order). Off by default so saved
+  // scenarios reproduce; the Simulation tab turns it on. See demand.ts.
+  preferencesFollowPrice?: boolean;
   autoBid?: AutoBidModel;
   privateOffers?: PrivateOfferModel;
   // Seat preferences beyond tier (Cope's playbook: aisle, centre, row range).
