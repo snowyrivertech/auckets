@@ -25,7 +25,7 @@ import { memo, useId, useMemo, useRef, useState } from "react";
 import { SimulationOfferList } from "@/components/admin/SimulationOfferList";
 import { SimulationRowPlan } from "@/components/admin/SimulationRowPlan";
 import { usd } from "@/lib/sim/format";
-import { binIndexFor, fillOrder, LEAN_LABEL, priceBins, quantileBins, seatingChart, SEAT_EMPTY, SEAT_HELD, type ChartLevel, type ChartUnit, type PriceBin, type SeatMapRow, type SeatMapView } from "@/lib/sim/seatmap";
+import { binIndexFor, fillOrder, leanLabel, priceBins, quantileBins, seatingChart, SEAT_EMPTY, SEAT_HELD, type ChartLevel, type ChartUnit, type PriceBin, type SeatMapRow, type SeatMapView } from "@/lib/sim/seatmap";
 
 type Props = { view: SeatMapView };
 
@@ -146,7 +146,7 @@ export function SimulationSeatMap({ view }: Props) {
   // What lights up on the map: the hovered seat's group, else the list's hovered offer.
   const activeCode = hoveredCode !== undefined && hoveredCode >= 0 ? hoveredCode : pinned;
   // Only the hovered row's order is worked out, and only when a seat is empty.
-  const hoveredFill = hoveredRow && hover && hoveredCode === SEAT_EMPTY ? fillOrder(hoveredRow.lean, hoveredRow.seats, hoveredRow.isGa)[hover.seat] : undefined;
+  const hoveredFill = hoveredRow && hover && hoveredCode === SEAT_EMPTY ? fillOrder(hoveredRow.lean, hoveredRow.seats, hoveredRow.isGa, hoveredRow.aisleStart)[hover.seat] : undefined;
   const hoveredOnSale = hoveredRow ? hoveredRow.seats.filter((c) => c !== SEAT_HELD).length : 0;
   const total = view.placedSeats + view.emptySeats;
   const bestRank = Math.min(...view.rows.map((r) => r.rowRank));
@@ -266,7 +266,7 @@ export function SimulationSeatMap({ view }: Props) {
                 <div className="font-semibold">{hoveredCode === SEAT_HELD ? `${hoveredRow.holdLabel ?? "Held seat"} — not on sale` : hoveredRow.isGa ? "General admission — no assigned seats" : "Empty seat"}</div>
                 {hoveredFill !== undefined && hoveredFill > 0 && !hoveredRow.isGa && (
                   <div className="mt-0.5 opacity-80">
-                    {ordinal(hoveredFill)} of {hoveredOnSale} to fill in this row — it {LEAN_LABEL[hoveredRow.lean]}
+                    {ordinal(hoveredFill)} of {hoveredOnSale} to fill in this row — it {leanLabel(hoveredRow)}
                   </div>
                 )}
               </>

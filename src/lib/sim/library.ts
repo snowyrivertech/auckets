@@ -10,6 +10,7 @@ import type { RankedOffer, TierPreference } from "@/lib/gae/types";
 
 import austinPartial from "../../../sim/venues/austin-partial.json";
 import copesPlace from "../../../sim/venues/copes-place.json";
+import daikin107 from "../../../sim/venues/daikin-107-dual-aisle.json";
 import daikinPark from "../../../sim/venues/daikin-park.json";
 import leanDemo from "../../../sim/venues/lean-demo.json";
 import lincolnManifest from "../../../sim/venues/lincoln-manifest.json";
@@ -17,13 +18,14 @@ import lincolnSynthetic from "../../../sim/venues/lincoln-synthetic.json";
 import lincolnV4 from "../../../sim/venues/lincoln-v4.json";
 import supperClub from "../../../sim/venues/supper-club.json";
 import lincolnPoolV4 from "../../../sim/pools/lincoln-pool-v4.json";
+import section107Cope from "../../../sim/pools/section-107-cope.json";
 
 import { SUBMITTED_BASE_MS } from "./pool";
 import type { AutoBids, SimVenue } from "./types";
 import { parseVenueFile } from "./venue";
 import { venueSummary, type VenueSummary } from "./venue-io";
 
-const RAW_VENUES: unknown[] = [lincolnV4, lincolnManifest, daikinPark, copesPlace, supperClub, lincolnSynthetic, austinPartial, leanDemo];
+const RAW_VENUES: unknown[] = [lincolnV4, lincolnManifest, daikinPark, daikin107, copesPlace, supperClub, lincolnSynthetic, austinPartial, leanDemo];
 
 let cache: SimVenue[] | undefined;
 
@@ -52,7 +54,7 @@ type PoolFile = {
   autoBids: AutoBids;
 };
 
-const RAW_POOLS: PoolFile[] = [lincolnPoolV4 as PoolFile];
+const RAW_POOLS: PoolFile[] = [lincolnPoolV4 as PoolFile, section107Cope as PoolFile];
 
 export type LibraryPoolSummary = { name: string; displayName: string; offers: number; tickets: number; source: string };
 

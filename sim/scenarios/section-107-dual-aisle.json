@@ -1,0 +1,10 @@
+{
+  "name": "section-107-dual-aisle",
+  "venue": "daikin-107-dual-aisle",
+  "pool": {
+    "file": "sim/pools/section-107-cope.csv"
+  },
+  "policies": [
+    "greedy"
+  ]
+}

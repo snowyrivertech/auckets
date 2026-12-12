@@ -111,6 +111,27 @@ describe("placeInRun — DUAL_AISLE", () => {
     expect(positionsOf(result, "r3")).toEqual([6, 7, 8]);
   });
 
+  it("aisleStart RIGHT mirrors it: best at the right aisle, second at the left, inward", () => {
+    const result = placeInRun(
+      Array.from({ length: 12 }, (_, i) => i),
+      [g("r0", 3), g("r1", 3), g("r2", 2), g("r3", 3), g("r4", 1)],
+      "DUAL_AISLE",
+      "RIGHT",
+    );
+    expect(positionsOf(result, "r0")).toEqual([9, 10, 11]);
+    expect(positionsOf(result, "r1")).toEqual([0, 1, 2]);
+    expect(positionsOf(result, "r2")).toEqual([7, 8]);
+    expect(positionsOf(result, "r3")).toEqual([3, 4, 5]);
+    expect(positionsOf(result, "r4")).toEqual([6]);
+  });
+
+  it("aisleStart LEFT is the default, and aisleStart means nothing to other leans", () => {
+    const groups = [g("a", 2), g("b", 2), g("c", 1)];
+    const run = [0, 1, 2, 3, 4, 5];
+    expect(placeInRun(run, groups, "DUAL_AISLE", "LEFT")).toEqual(placeInRun(run, groups, "DUAL_AISLE"));
+    for (const lean of ["CENTER", "LEFT", "RIGHT"] as const) expect(placeInRun(run, groups, lean, "RIGHT")).toEqual(placeInRun(run, groups, lean));
+  });
+
   it("places a lone group at the left aisle (i=0 always goes left)", () => {
     const result = placeInRun([0, 1, 2, 3, 4], [g("only", 2)], "DUAL_AISLE");
     expect(positionsOf(result, "only")).toEqual([0, 1]);

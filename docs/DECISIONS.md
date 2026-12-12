@@ -511,6 +511,30 @@ grows into a real shipped catalog. But this is Cope's call; the questions below 
 
 ---
 
+## ADR-0021 — Dual-aisle rows say which aisle they start from
+
+**Status:** Accepted
+**Date:** 2026-12-13
+
+**Context:** Placement's `DUAL_AISLE` lean was an MVP reading of spec language that never fixed the details: the best group in the row takes the left aisle, the next the right, alternating inward. Cope's Section 107 report (Daikin Park, 2026-03-09) uses a "dual aisle pointer" that alternates by row: odd rows start at the left aisle, even rows at the right. Our engine always started at the left, so a venue that wants his pattern couldn't have it. "Odd row" is also ambiguous: a row's printed number, its rank, or its position in the section? Lettered rows (Lincoln's AA, BB) have no odd or even number at all.
+
+**Decision:** `VenueRow` gets an optional `aisleStart: "LEFT" | "RIGHT"`, read only for `DUAL_AISLE` rows. It names the aisle the row's best group takes; the pattern is otherwise unchanged (mirrored for RIGHT). Absent means LEFT, which is the shipped behaviour. The engine never infers it from row names or ranks: the venue says it, row by row, the same way it already says a row's rank, lean and holds. Seat-by-seat layout is venue data authored in venue setup, not engine logic.
+
+**Reasoning:**
+- It settles the "which rows are odd" question by not asking it: the person who builds the venue decides, and can follow whatever convention that venue's box office uses.
+- No default changes. Generated production venues use CENTER and LEFT only, so no live show seats anyone differently. Every existing venue file and golden result is unchanged.
+- It is checked against Cope's own numbers. His 372 winning bids on Field Box 107 (`sim/venues/daikin-107-dual-aisle.json`, `sim/pools/section-107-cope.csv`) land in exactly the row and seats his report gives every one of them, 789 of 789, $105,168 (`src/lib/sim/golden-section-107.test.ts`). That also confirms the shipped LaunchPad already fills the way his report does: row by row, taking the next-ranked bid that fits the gap left.
+
+**Alternatives considered:**
+- *An `AllocationConfig` switch that alternates by the row's position in its section.* Rejected: it puts a guess about row numbering into the engine, and a global switch can't express a venue where only some sections alternate.
+- *A new lean value (`DUAL_AISLE_RIGHT`).* Rejected: it doubles a closed enum that the spec, the venue files, the CSV export and the UI all switch on, to carry one bit.
+
+**Consequences:**
+- Venue JSON carries `aisleStart`; the box-office CSV export does not (like relief flags and hold labels, it needs JSON to round-trip).
+- The Simulation tab's fill-order hover, room rules and Row plan say which aisle a dual-aisle row starts from.
+
+---
+
 ## How to add a new ADR
 
 1. Pick the next sequential number.

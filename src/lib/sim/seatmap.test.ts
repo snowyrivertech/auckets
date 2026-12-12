@@ -194,6 +194,7 @@ describe("roomRules", () => {
       bestRank: 1,
       worstRank: 5,
       leans: { CENTER: 1, LEFT: 1, RIGHT: 1, DUAL_AISLE: 1 },
+      dualAisleRightStart: 0,
       evenRows: 2,
       oddRows: 2,
       singleRows: 1,
@@ -439,5 +440,20 @@ describe("rowPlan", () => {
     expect(plan[1]!.launch).toBe("General admission");
     expect(plan[1]!.placements[0]!.seats).toBe("2 GA");
     expect(plan[1]!.parity).toBeUndefined();
+  });
+});
+
+describe("aisleStart — dual-aisle rows that start from the right", () => {
+  it("fillOrder mirrors, roomRules counts it, the row plan says which aisle goes first", () => {
+    const vv = venue([
+      { ...row({ id: "l", rank: 1, cap: 5, tier: "main", lean: "DUAL_AISLE" }), aisleStart: "LEFT" as const },
+      { ...row({ id: "r", rank: 2, cap: 5, tier: "main", lean: "DUAL_AISLE" }), aisleStart: "RIGHT" as const },
+    ]);
+    const room = buildRoomView(vv);
+    expect(room.rows.map((r) => r.aisleStart)).toEqual([undefined, "RIGHT"]);
+    expect(fillOrder("DUAL_AISLE", room.rows[0]!.seats, false, room.rows[0]!.aisleStart)).toEqual([1, 3, 5, 4, 2]);
+    expect(fillOrder("DUAL_AISLE", room.rows[1]!.seats, false, room.rows[1]!.aisleStart)).toEqual([2, 4, 5, 3, 1]);
+    expect(roomRules(vv)).toMatchObject({ leans: { DUAL_AISLE: 2 }, dualAisleRightStart: 1 });
+    expect(rowPlan(room).map((l) => l.launch)).toEqual(["Both aisles, left first", "Both aisles, right first"]);
   });
 });

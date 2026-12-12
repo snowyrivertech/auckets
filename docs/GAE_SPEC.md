@@ -93,6 +93,7 @@ type VenueRow = {
   capacity: number;           // L — number of usable seats
   parity: 'ODD' | 'EVEN';
   lean: 'CENTER' | 'LEFT' | 'RIGHT' | 'DUAL_AISLE';
+  aisleStart?: 'LEFT' | 'RIGHT'; // DUAL_AISLE only: the aisle the best group takes. Default LEFT (ADR-0021)
   seatNumbers: string[];      // Printed seat numbers in order, e.g., ['1','3','5','7','9']
   holds: string[];            // Subset of seatNumbers that are unavailable
   tier?: string;              // For waterfalling: a label like 'premium', 'mid', 'rear'
@@ -259,7 +260,7 @@ Once LaunchPad has chosen which offers go in a row, Placement decides which seat
 - **CENTER:** Best-ranked group gets the center seats. Subsequent groups expand outward symmetrically.
 - **LEFT:** Best-ranked group gets the leftmost (or innermost-aisle, depending on venue convention) seats. Others extend rightward.
 - **RIGHT:** Mirror of LEFT.
-- **DUAL_AISLE:** Best groups get aisle seats; fills inward.
+- **DUAL_AISLE:** Best groups get aisle seats; fills inward. The best group takes the left aisle, the next the right, alternating inward; a row with `aisleStart: "RIGHT"` mirrors that (best at the right aisle). Venues that alternate by row (Cope's dual-aisle pointer: odd rows left, even rows right) set it row by row. See ADR-0021.
 
 Placement uses a position index (0-based) for the math, then translates to printed seat numbers via `row.seatNumbers[position]`. Holds are skipped (positions where `seatNumbers[i] ∈ row.holds`).
 

@@ -1,0 +1,3356 @@
+{
+  "name": "section-107-cope",
+  "displayName": "Cope's Section 107 bids (the 372 that filled it in his report)",
+  "source": "Section_107_Dual_Aisle_Simulation_Report.pdf \u00b7 Used bid manifest (2026-03-09). His 24 reserve groups aren't listed in the report, so they're not here.",
+  "offers": [
+    {
+      "id": "b244",
+      "groupSize": 2,
+      "pricePerTicketCents": 20000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 1
+    },
+    {
+      "id": "b225",
+      "groupSize": 4,
+      "pricePerTicketCents": 19900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 2
+    },
+    {
+      "id": "b336",
+      "groupSize": 3,
+      "pricePerTicketCents": 19900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 3
+    },
+    {
+      "id": "b294",
+      "groupSize": 3,
+      "pricePerTicketCents": 19800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 4
+    },
+    {
+      "id": "b080",
+      "groupSize": 2,
+      "pricePerTicketCents": 19700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 5
+    },
+    {
+      "id": "b341",
+      "groupSize": 2,
+      "pricePerTicketCents": 19700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 6
+    },
+    {
+      "id": "b061",
+      "groupSize": 2,
+      "pricePerTicketCents": 19600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 7
+    },
+    {
+      "id": "b072",
+      "groupSize": 2,
+      "pricePerTicketCents": 19600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 8
+    },
+    {
+      "id": "b338",
+      "groupSize": 3,
+      "pricePerTicketCents": 19400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 9
+    },
+    {
+      "id": "b005",
+      "groupSize": 2,
+      "pricePerTicketCents": 19400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 10
+    },
+    {
+      "id": "b124",
+      "groupSize": 2,
+      "pricePerTicketCents": 19400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 11
+    },
+    {
+      "id": "b134",
+      "groupSize": 2,
+      "pricePerTicketCents": 19400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 12
+    },
+    {
+      "id": "b303",
+      "groupSize": 2,
+      "pricePerTicketCents": 19400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 13
+    },
+    {
+      "id": "b375",
+      "groupSize": 3,
+      "pricePerTicketCents": 19300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 14
+    },
+    {
+      "id": "b015",
+      "groupSize": 2,
+      "pricePerTicketCents": 19300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 15
+    },
+    {
+      "id": "b019",
+      "groupSize": 2,
+      "pricePerTicketCents": 19300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 16
+    },
+    {
+      "id": "b318",
+      "groupSize": 2,
+      "pricePerTicketCents": 19300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 17
+    },
+    {
+      "id": "b364",
+      "groupSize": 2,
+      "pricePerTicketCents": 19300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 18
+    },
+    {
+      "id": "b348",
+      "groupSize": 1,
+      "pricePerTicketCents": 19300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 19
+    },
+    {
+      "id": "b268",
+      "groupSize": 2,
+      "pricePerTicketCents": 19100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 20
+    },
+    {
+      "id": "b251",
+      "groupSize": 2,
+      "pricePerTicketCents": 19000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 21
+    },
+    {
+      "id": "b272",
+      "groupSize": 2,
+      "pricePerTicketCents": 19000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 22
+    },
+    {
+      "id": "b362",
+      "groupSize": 1,
+      "pricePerTicketCents": 19000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 23
+    },
+    {
+      "id": "b133",
+      "groupSize": 3,
+      "pricePerTicketCents": 18900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 24
+    },
+    {
+      "id": "b388",
+      "groupSize": 3,
+      "pricePerTicketCents": 18900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 25
+    },
+    {
+      "id": "b012",
+      "groupSize": 2,
+      "pricePerTicketCents": 18900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 26
+    },
+    {
+      "id": "b112",
+      "groupSize": 2,
+      "pricePerTicketCents": 18900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 27
+    },
+    {
+      "id": "b169",
+      "groupSize": 2,
+      "pricePerTicketCents": 18900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 28
+    },
+    {
+      "id": "b032",
+      "groupSize": 4,
+      "pricePerTicketCents": 18800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 29
+    },
+    {
+      "id": "b088",
+      "groupSize": 4,
+      "pricePerTicketCents": 18800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 30
+    },
+    {
+      "id": "b129",
+      "groupSize": 2,
+      "pricePerTicketCents": 18800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 31
+    },
+    {
+      "id": "b167",
+      "groupSize": 2,
+      "pricePerTicketCents": 18800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 32
+    },
+    {
+      "id": "b182",
+      "groupSize": 2,
+      "pricePerTicketCents": 18800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 33
+    },
+    {
+      "id": "b366",
+      "groupSize": 2,
+      "pricePerTicketCents": 18800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 34
+    },
+    {
+      "id": "b381",
+      "groupSize": 2,
+      "pricePerTicketCents": 18800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 35
+    },
+    {
+      "id": "b233",
+      "groupSize": 2,
+      "pricePerTicketCents": 18700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 36
+    },
+    {
+      "id": "b042",
+      "groupSize": 2,
+      "pricePerTicketCents": 18600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 37
+    },
+    {
+      "id": "b227",
+      "groupSize": 2,
+      "pricePerTicketCents": 18600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 38
+    },
+    {
+      "id": "b306",
+      "groupSize": 2,
+      "pricePerTicketCents": 18600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 39
+    },
+    {
+      "id": "b063",
+      "groupSize": 1,
+      "pricePerTicketCents": 18600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 40
+    },
+    {
+      "id": "b114",
+      "groupSize": 2,
+      "pricePerTicketCents": 18400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 41
+    },
+    {
+      "id": "b229",
+      "groupSize": 3,
+      "pricePerTicketCents": 18300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 42
+    },
+    {
+      "id": "b100",
+      "groupSize": 1,
+      "pricePerTicketCents": 18300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 43
+    },
+    {
+      "id": "b119",
+      "groupSize": 1,
+      "pricePerTicketCents": 18300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 44
+    },
+    {
+      "id": "b039",
+      "groupSize": 3,
+      "pricePerTicketCents": 18200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 45
+    },
+    {
+      "id": "b374",
+      "groupSize": 3,
+      "pricePerTicketCents": 18200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 46
+    },
+    {
+      "id": "b241",
+      "groupSize": 2,
+      "pricePerTicketCents": 18200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 47
+    },
+    {
+      "id": "b011",
+      "groupSize": 2,
+      "pricePerTicketCents": 18100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 48
+    },
+    {
+      "id": "b055",
+      "groupSize": 2,
+      "pricePerTicketCents": 18100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 49
+    },
+    {
+      "id": "b189",
+      "groupSize": 2,
+      "pricePerTicketCents": 18100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 50
+    },
+    {
+      "id": "b250",
+      "groupSize": 2,
+      "pricePerTicketCents": 18100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 51
+    },
+    {
+      "id": "b118",
+      "groupSize": 2,
+      "pricePerTicketCents": 18000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 52
+    },
+    {
+      "id": "b352",
+      "groupSize": 2,
+      "pricePerTicketCents": 18000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 53
+    },
+    {
+      "id": "b113",
+      "groupSize": 2,
+      "pricePerTicketCents": 17900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 54
+    },
+    {
+      "id": "b127",
+      "groupSize": 2,
+      "pricePerTicketCents": 17900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 55
+    },
+    {
+      "id": "b252",
+      "groupSize": 2,
+      "pricePerTicketCents": 17900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 56
+    },
+    {
+      "id": "b301",
+      "groupSize": 4,
+      "pricePerTicketCents": 17800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 57
+    },
+    {
+      "id": "b030",
+      "groupSize": 2,
+      "pricePerTicketCents": 17800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 58
+    },
+    {
+      "id": "b206",
+      "groupSize": 2,
+      "pricePerTicketCents": 17800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 59
+    },
+    {
+      "id": "b255",
+      "groupSize": 2,
+      "pricePerTicketCents": 17800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 60
+    },
+    {
+      "id": "b289",
+      "groupSize": 2,
+      "pricePerTicketCents": 17800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 61
+    },
+    {
+      "id": "b309",
+      "groupSize": 2,
+      "pricePerTicketCents": 17800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 62
+    },
+    {
+      "id": "b258",
+      "groupSize": 2,
+      "pricePerTicketCents": 17700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 63
+    },
+    {
+      "id": "b147",
+      "groupSize": 1,
+      "pricePerTicketCents": 17700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 64
+    },
+    {
+      "id": "b304",
+      "groupSize": 3,
+      "pricePerTicketCents": 17600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 65
+    },
+    {
+      "id": "b051",
+      "groupSize": 2,
+      "pricePerTicketCents": 17600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 66
+    },
+    {
+      "id": "b180",
+      "groupSize": 2,
+      "pricePerTicketCents": 17600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 67
+    },
+    {
+      "id": "b310",
+      "groupSize": 1,
+      "pricePerTicketCents": 17600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 68
+    },
+    {
+      "id": "b312",
+      "groupSize": 1,
+      "pricePerTicketCents": 17600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 69
+    },
+    {
+      "id": "b070",
+      "groupSize": 2,
+      "pricePerTicketCents": 17500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 70
+    },
+    {
+      "id": "b017",
+      "groupSize": 2,
+      "pricePerTicketCents": 17400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 71
+    },
+    {
+      "id": "b041",
+      "groupSize": 2,
+      "pricePerTicketCents": 17400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 72
+    },
+    {
+      "id": "b176",
+      "groupSize": 2,
+      "pricePerTicketCents": 17400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 73
+    },
+    {
+      "id": "b290",
+      "groupSize": 3,
+      "pricePerTicketCents": 17300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 74
+    },
+    {
+      "id": "b245",
+      "groupSize": 4,
+      "pricePerTicketCents": 17200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 75
+    },
+    {
+      "id": "b091",
+      "groupSize": 2,
+      "pricePerTicketCents": 17200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 76
+    },
+    {
+      "id": "b141",
+      "groupSize": 2,
+      "pricePerTicketCents": 17200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 77
+    },
+    {
+      "id": "b123",
+      "groupSize": 2,
+      "pricePerTicketCents": 17100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 78
+    },
+    {
+      "id": "b164",
+      "groupSize": 2,
+      "pricePerTicketCents": 17100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 79
+    },
+    {
+      "id": "b254",
+      "groupSize": 2,
+      "pricePerTicketCents": 17100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 80
+    },
+    {
+      "id": "b271",
+      "groupSize": 2,
+      "pricePerTicketCents": 17100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 81
+    },
+    {
+      "id": "b172",
+      "groupSize": 1,
+      "pricePerTicketCents": 17100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 82
+    },
+    {
+      "id": "b184",
+      "groupSize": 2,
+      "pricePerTicketCents": 17000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 83
+    },
+    {
+      "id": "b223",
+      "groupSize": 2,
+      "pricePerTicketCents": 17000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 84
+    },
+    {
+      "id": "b059",
+      "groupSize": 1,
+      "pricePerTicketCents": 17000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 85
+    },
+    {
+      "id": "b365",
+      "groupSize": 1,
+      "pricePerTicketCents": 17000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 86
+    },
+    {
+      "id": "b236",
+      "groupSize": 2,
+      "pricePerTicketCents": 16900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 87
+    },
+    {
+      "id": "b342",
+      "groupSize": 2,
+      "pricePerTicketCents": 16900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 88
+    },
+    {
+      "id": "b360",
+      "groupSize": 2,
+      "pricePerTicketCents": 16900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 89
+    },
+    {
+      "id": "b071",
+      "groupSize": 2,
+      "pricePerTicketCents": 16800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 90
+    },
+    {
+      "id": "b079",
+      "groupSize": 2,
+      "pricePerTicketCents": 16800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 91
+    },
+    {
+      "id": "b201",
+      "groupSize": 2,
+      "pricePerTicketCents": 16800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 92
+    },
+    {
+      "id": "b120",
+      "groupSize": 1,
+      "pricePerTicketCents": 16800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 93
+    },
+    {
+      "id": "b349",
+      "groupSize": 1,
+      "pricePerTicketCents": 16800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 94
+    },
+    {
+      "id": "b142",
+      "groupSize": 2,
+      "pricePerTicketCents": 16700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 95
+    },
+    {
+      "id": "b191",
+      "groupSize": 2,
+      "pricePerTicketCents": 16700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 96
+    },
+    {
+      "id": "b256",
+      "groupSize": 1,
+      "pricePerTicketCents": 16700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 97
+    },
+    {
+      "id": "b213",
+      "groupSize": 3,
+      "pricePerTicketCents": 16600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 98
+    },
+    {
+      "id": "b202",
+      "groupSize": 2,
+      "pricePerTicketCents": 16600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 99
+    },
+    {
+      "id": "b273",
+      "groupSize": 2,
+      "pricePerTicketCents": 16600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 100
+    },
+    {
+      "id": "b328",
+      "groupSize": 2,
+      "pricePerTicketCents": 16600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 101
+    },
+    {
+      "id": "b020",
+      "groupSize": 2,
+      "pricePerTicketCents": 16500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 102
+    },
+    {
+      "id": "b156",
+      "groupSize": 2,
+      "pricePerTicketCents": 16500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 103
+    },
+    {
+      "id": "b288",
+      "groupSize": 2,
+      "pricePerTicketCents": 16500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 104
+    },
+    {
+      "id": "b305",
+      "groupSize": 3,
+      "pricePerTicketCents": 16400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 105
+    },
+    {
+      "id": "b162",
+      "groupSize": 2,
+      "pricePerTicketCents": 16400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 106
+    },
+    {
+      "id": "b007",
+      "groupSize": 2,
+      "pricePerTicketCents": 16200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 107
+    },
+    {
+      "id": "b320",
+      "groupSize": 4,
+      "pricePerTicketCents": 16100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 108
+    },
+    {
+      "id": "b179",
+      "groupSize": 2,
+      "pricePerTicketCents": 16100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 109
+    },
+    {
+      "id": "b249",
+      "groupSize": 4,
+      "pricePerTicketCents": 16000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 110
+    },
+    {
+      "id": "b076",
+      "groupSize": 3,
+      "pricePerTicketCents": 16000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 111
+    },
+    {
+      "id": "b102",
+      "groupSize": 3,
+      "pricePerTicketCents": 16000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 112
+    },
+    {
+      "id": "b053",
+      "groupSize": 2,
+      "pricePerTicketCents": 16000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 113
+    },
+    {
+      "id": "b319",
+      "groupSize": 2,
+      "pricePerTicketCents": 16000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 114
+    },
+    {
+      "id": "b371",
+      "groupSize": 2,
+      "pricePerTicketCents": 16000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 115
+    },
+    {
+      "id": "b101",
+      "groupSize": 2,
+      "pricePerTicketCents": 15900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 116
+    },
+    {
+      "id": "b274",
+      "groupSize": 2,
+      "pricePerTicketCents": 15900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 117
+    },
+    {
+      "id": "b343",
+      "groupSize": 2,
+      "pricePerTicketCents": 15900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 118
+    },
+    {
+      "id": "b269",
+      "groupSize": 1,
+      "pricePerTicketCents": 15900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 119
+    },
+    {
+      "id": "b279",
+      "groupSize": 4,
+      "pricePerTicketCents": 15800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 120
+    },
+    {
+      "id": "b125",
+      "groupSize": 2,
+      "pricePerTicketCents": 15800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 121
+    },
+    {
+      "id": "b185",
+      "groupSize": 2,
+      "pricePerTicketCents": 15800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 122
+    },
+    {
+      "id": "b384",
+      "groupSize": 2,
+      "pricePerTicketCents": 15800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 123
+    },
+    {
+      "id": "b331",
+      "groupSize": 2,
+      "pricePerTicketCents": 15700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 124
+    },
+    {
+      "id": "b158",
+      "groupSize": 2,
+      "pricePerTicketCents": 15600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 125
+    },
+    {
+      "id": "b166",
+      "groupSize": 2,
+      "pricePerTicketCents": 15600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 126
+    },
+    {
+      "id": "b023",
+      "groupSize": 2,
+      "pricePerTicketCents": 15500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 127
+    },
+    {
+      "id": "b078",
+      "groupSize": 2,
+      "pricePerTicketCents": 15500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 128
+    },
+    {
+      "id": "b239",
+      "groupSize": 2,
+      "pricePerTicketCents": 15500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 129
+    },
+    {
+      "id": "b327",
+      "groupSize": 2,
+      "pricePerTicketCents": 15500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 130
+    },
+    {
+      "id": "b128",
+      "groupSize": 1,
+      "pricePerTicketCents": 15500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 131
+    },
+    {
+      "id": "b116",
+      "groupSize": 2,
+      "pricePerTicketCents": 15400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 132
+    },
+    {
+      "id": "b231",
+      "groupSize": 2,
+      "pricePerTicketCents": 15400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 133
+    },
+    {
+      "id": "b383",
+      "groupSize": 2,
+      "pricePerTicketCents": 15400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 134
+    },
+    {
+      "id": "b057",
+      "groupSize": 2,
+      "pricePerTicketCents": 15300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 135
+    },
+    {
+      "id": "b292",
+      "groupSize": 2,
+      "pricePerTicketCents": 15100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 136
+    },
+    {
+      "id": "b340",
+      "groupSize": 2,
+      "pricePerTicketCents": 15100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 137
+    },
+    {
+      "id": "b131",
+      "groupSize": 2,
+      "pricePerTicketCents": 15000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 138
+    },
+    {
+      "id": "b237",
+      "groupSize": 2,
+      "pricePerTicketCents": 15000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 139
+    },
+    {
+      "id": "b267",
+      "groupSize": 2,
+      "pricePerTicketCents": 14900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 140
+    },
+    {
+      "id": "b295",
+      "groupSize": 2,
+      "pricePerTicketCents": 14900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 141
+    },
+    {
+      "id": "b300",
+      "groupSize": 2,
+      "pricePerTicketCents": 14900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 142
+    },
+    {
+      "id": "b351",
+      "groupSize": 1,
+      "pricePerTicketCents": 14900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 143
+    },
+    {
+      "id": "b038",
+      "groupSize": 2,
+      "pricePerTicketCents": 14800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 144
+    },
+    {
+      "id": "b157",
+      "groupSize": 2,
+      "pricePerTicketCents": 14800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 145
+    },
+    {
+      "id": "b171",
+      "groupSize": 2,
+      "pricePerTicketCents": 14800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 146
+    },
+    {
+      "id": "b358",
+      "groupSize": 1,
+      "pricePerTicketCents": 14800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 147
+    },
+    {
+      "id": "b035",
+      "groupSize": 3,
+      "pricePerTicketCents": 14700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 148
+    },
+    {
+      "id": "b095",
+      "groupSize": 2,
+      "pricePerTicketCents": 14700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 149
+    },
+    {
+      "id": "b130",
+      "groupSize": 2,
+      "pricePerTicketCents": 14700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 150
+    },
+    {
+      "id": "b246",
+      "groupSize": 2,
+      "pricePerTicketCents": 14700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 151
+    },
+    {
+      "id": "b359",
+      "groupSize": 2,
+      "pricePerTicketCents": 14700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 152
+    },
+    {
+      "id": "b218",
+      "groupSize": 1,
+      "pricePerTicketCents": 14700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 153
+    },
+    {
+      "id": "b281",
+      "groupSize": 3,
+      "pricePerTicketCents": 14600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 154
+    },
+    {
+      "id": "b325",
+      "groupSize": 3,
+      "pricePerTicketCents": 14600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 155
+    },
+    {
+      "id": "b092",
+      "groupSize": 2,
+      "pricePerTicketCents": 14600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 156
+    },
+    {
+      "id": "b098",
+      "groupSize": 2,
+      "pricePerTicketCents": 14600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 157
+    },
+    {
+      "id": "b104",
+      "groupSize": 2,
+      "pricePerTicketCents": 14600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 158
+    },
+    {
+      "id": "b132",
+      "groupSize": 2,
+      "pricePerTicketCents": 14600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 159
+    },
+    {
+      "id": "b247",
+      "groupSize": 2,
+      "pricePerTicketCents": 14600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 160
+    },
+    {
+      "id": "b045",
+      "groupSize": 2,
+      "pricePerTicketCents": 14500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 161
+    },
+    {
+      "id": "b099",
+      "groupSize": 2,
+      "pricePerTicketCents": 14500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 162
+    },
+    {
+      "id": "b168",
+      "groupSize": 2,
+      "pricePerTicketCents": 14500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 163
+    },
+    {
+      "id": "b187",
+      "groupSize": 2,
+      "pricePerTicketCents": 14500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 164
+    },
+    {
+      "id": "b280",
+      "groupSize": 2,
+      "pricePerTicketCents": 14500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 165
+    },
+    {
+      "id": "b205",
+      "groupSize": 4,
+      "pricePerTicketCents": 14400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 166
+    },
+    {
+      "id": "b031",
+      "groupSize": 2,
+      "pricePerTicketCents": 14400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 167
+    },
+    {
+      "id": "b062",
+      "groupSize": 1,
+      "pricePerTicketCents": 14400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 168
+    },
+    {
+      "id": "b207",
+      "groupSize": 2,
+      "pricePerTicketCents": 14300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 169
+    },
+    {
+      "id": "b345",
+      "groupSize": 2,
+      "pricePerTicketCents": 14300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 170
+    },
+    {
+      "id": "b145",
+      "groupSize": 1,
+      "pricePerTicketCents": 14300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 171
+    },
+    {
+      "id": "b235",
+      "groupSize": 1,
+      "pricePerTicketCents": 14300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 172
+    },
+    {
+      "id": "b195",
+      "groupSize": 3,
+      "pricePerTicketCents": 14200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 173
+    },
+    {
+      "id": "b198",
+      "groupSize": 2,
+      "pricePerTicketCents": 14200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 174
+    },
+    {
+      "id": "b087",
+      "groupSize": 2,
+      "pricePerTicketCents": 14100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 175
+    },
+    {
+      "id": "b138",
+      "groupSize": 2,
+      "pricePerTicketCents": 14000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 176
+    },
+    {
+      "id": "b160",
+      "groupSize": 2,
+      "pricePerTicketCents": 14000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 177
+    },
+    {
+      "id": "b378",
+      "groupSize": 2,
+      "pricePerTicketCents": 14000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 178
+    },
+    {
+      "id": "b044",
+      "groupSize": 2,
+      "pricePerTicketCents": 13900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 179
+    },
+    {
+      "id": "b084",
+      "groupSize": 2,
+      "pricePerTicketCents": 13900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 180
+    },
+    {
+      "id": "b266",
+      "groupSize": 2,
+      "pricePerTicketCents": 13900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 181
+    },
+    {
+      "id": "b097",
+      "groupSize": 2,
+      "pricePerTicketCents": 13800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 182
+    },
+    {
+      "id": "b194",
+      "groupSize": 2,
+      "pricePerTicketCents": 13800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 183
+    },
+    {
+      "id": "b276",
+      "groupSize": 2,
+      "pricePerTicketCents": 13800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 184
+    },
+    {
+      "id": "b299",
+      "groupSize": 2,
+      "pricePerTicketCents": 13800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 185
+    },
+    {
+      "id": "b355",
+      "groupSize": 4,
+      "pricePerTicketCents": 13700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 186
+    },
+    {
+      "id": "b150",
+      "groupSize": 2,
+      "pricePerTicketCents": 13700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 187
+    },
+    {
+      "id": "b329",
+      "groupSize": 2,
+      "pricePerTicketCents": 13700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 188
+    },
+    {
+      "id": "b368",
+      "groupSize": 1,
+      "pricePerTicketCents": 13700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 189
+    },
+    {
+      "id": "b121",
+      "groupSize": 3,
+      "pricePerTicketCents": 13600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 190
+    },
+    {
+      "id": "b324",
+      "groupSize": 3,
+      "pricePerTicketCents": 13600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 191
+    },
+    {
+      "id": "b386",
+      "groupSize": 3,
+      "pricePerTicketCents": 13600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 192
+    },
+    {
+      "id": "b040",
+      "groupSize": 2,
+      "pricePerTicketCents": 13600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 193
+    },
+    {
+      "id": "b263",
+      "groupSize": 2,
+      "pricePerTicketCents": 13600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 194
+    },
+    {
+      "id": "b026",
+      "groupSize": 2,
+      "pricePerTicketCents": 13500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 195
+    },
+    {
+      "id": "b284",
+      "groupSize": 2,
+      "pricePerTicketCents": 13500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 196
+    },
+    {
+      "id": "b296",
+      "groupSize": 2,
+      "pricePerTicketCents": 13500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 197
+    },
+    {
+      "id": "b069",
+      "groupSize": 2,
+      "pricePerTicketCents": 13400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 198
+    },
+    {
+      "id": "b228",
+      "groupSize": 2,
+      "pricePerTicketCents": 13400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 199
+    },
+    {
+      "id": "b009",
+      "groupSize": 2,
+      "pricePerTicketCents": 13300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 200
+    },
+    {
+      "id": "b217",
+      "groupSize": 2,
+      "pricePerTicketCents": 13300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 201
+    },
+    {
+      "id": "b262",
+      "groupSize": 2,
+      "pricePerTicketCents": 13200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 202
+    },
+    {
+      "id": "b380",
+      "groupSize": 1,
+      "pricePerTicketCents": 13200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 203
+    },
+    {
+      "id": "b046",
+      "groupSize": 2,
+      "pricePerTicketCents": 13100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 204
+    },
+    {
+      "id": "b178",
+      "groupSize": 2,
+      "pricePerTicketCents": 13100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 205
+    },
+    {
+      "id": "b265",
+      "groupSize": 2,
+      "pricePerTicketCents": 13100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 206
+    },
+    {
+      "id": "b216",
+      "groupSize": 4,
+      "pricePerTicketCents": 13000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 207
+    },
+    {
+      "id": "b188",
+      "groupSize": 3,
+      "pricePerTicketCents": 13000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 208
+    },
+    {
+      "id": "b203",
+      "groupSize": 4,
+      "pricePerTicketCents": 12900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 209
+    },
+    {
+      "id": "b090",
+      "groupSize": 3,
+      "pricePerTicketCents": 12900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 210
+    },
+    {
+      "id": "b106",
+      "groupSize": 2,
+      "pricePerTicketCents": 12800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 211
+    },
+    {
+      "id": "b204",
+      "groupSize": 2,
+      "pricePerTicketCents": 12800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 212
+    },
+    {
+      "id": "b075",
+      "groupSize": 4,
+      "pricePerTicketCents": 12700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 213
+    },
+    {
+      "id": "b257",
+      "groupSize": 2,
+      "pricePerTicketCents": 12700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 214
+    },
+    {
+      "id": "b243",
+      "groupSize": 1,
+      "pricePerTicketCents": 12700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 215
+    },
+    {
+      "id": "b139",
+      "groupSize": 2,
+      "pricePerTicketCents": 12600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 216
+    },
+    {
+      "id": "b391",
+      "groupSize": 1,
+      "pricePerTicketCents": 12500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 217
+    },
+    {
+      "id": "b003",
+      "groupSize": 2,
+      "pricePerTicketCents": 12400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 218
+    },
+    {
+      "id": "b226",
+      "groupSize": 2,
+      "pricePerTicketCents": 12400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 219
+    },
+    {
+      "id": "b354",
+      "groupSize": 2,
+      "pricePerTicketCents": 12400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 220
+    },
+    {
+      "id": "b108",
+      "groupSize": 4,
+      "pricePerTicketCents": 12300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 221
+    },
+    {
+      "id": "b270",
+      "groupSize": 2,
+      "pricePerTicketCents": 12300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 222
+    },
+    {
+      "id": "b350",
+      "groupSize": 4,
+      "pricePerTicketCents": 12200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 223
+    },
+    {
+      "id": "b152",
+      "groupSize": 2,
+      "pricePerTicketCents": 12200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 224
+    },
+    {
+      "id": "b165",
+      "groupSize": 2,
+      "pricePerTicketCents": 12200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 225
+    },
+    {
+      "id": "b014",
+      "groupSize": 2,
+      "pricePerTicketCents": 12100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 226
+    },
+    {
+      "id": "b086",
+      "groupSize": 2,
+      "pricePerTicketCents": 12100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 227
+    },
+    {
+      "id": "b285",
+      "groupSize": 2,
+      "pricePerTicketCents": 12100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 228
+    },
+    {
+      "id": "b333",
+      "groupSize": 2,
+      "pricePerTicketCents": 12100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 229
+    },
+    {
+      "id": "b385",
+      "groupSize": 2,
+      "pricePerTicketCents": 12100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 230
+    },
+    {
+      "id": "b010",
+      "groupSize": 2,
+      "pricePerTicketCents": 11900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 231
+    },
+    {
+      "id": "b105",
+      "groupSize": 2,
+      "pricePerTicketCents": 11800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 232
+    },
+    {
+      "id": "b260",
+      "groupSize": 2,
+      "pricePerTicketCents": 11800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 233
+    },
+    {
+      "id": "b027",
+      "groupSize": 2,
+      "pricePerTicketCents": 11700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 234
+    },
+    {
+      "id": "b036",
+      "groupSize": 2,
+      "pricePerTicketCents": 11700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 235
+    },
+    {
+      "id": "b094",
+      "groupSize": 2,
+      "pricePerTicketCents": 11700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 236
+    },
+    {
+      "id": "b140",
+      "groupSize": 2,
+      "pricePerTicketCents": 11700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 237
+    },
+    {
+      "id": "b389",
+      "groupSize": 2,
+      "pricePerTicketCents": 11700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 238
+    },
+    {
+      "id": "b248",
+      "groupSize": 4,
+      "pricePerTicketCents": 11600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 239
+    },
+    {
+      "id": "b175",
+      "groupSize": 3,
+      "pricePerTicketCents": 11600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 240
+    },
+    {
+      "id": "b159",
+      "groupSize": 2,
+      "pricePerTicketCents": 11600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 241
+    },
+    {
+      "id": "b376",
+      "groupSize": 2,
+      "pricePerTicketCents": 11600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 242
+    },
+    {
+      "id": "b083",
+      "groupSize": 2,
+      "pricePerTicketCents": 11500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 243
+    },
+    {
+      "id": "b186",
+      "groupSize": 2,
+      "pricePerTicketCents": 11500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 244
+    },
+    {
+      "id": "b215",
+      "groupSize": 2,
+      "pricePerTicketCents": 11500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 245
+    },
+    {
+      "id": "b259",
+      "groupSize": 2,
+      "pricePerTicketCents": 11400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 246
+    },
+    {
+      "id": "b361",
+      "groupSize": 3,
+      "pricePerTicketCents": 11300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 247
+    },
+    {
+      "id": "b049",
+      "groupSize": 2,
+      "pricePerTicketCents": 11300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 248
+    },
+    {
+      "id": "b183",
+      "groupSize": 2,
+      "pricePerTicketCents": 11300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 249
+    },
+    {
+      "id": "b323",
+      "groupSize": 2,
+      "pricePerTicketCents": 11300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 250
+    },
+    {
+      "id": "b034",
+      "groupSize": 1,
+      "pricePerTicketCents": 11300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 251
+    },
+    {
+      "id": "b335",
+      "groupSize": 4,
+      "pricePerTicketCents": 11200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 252
+    },
+    {
+      "id": "b200",
+      "groupSize": 3,
+      "pricePerTicketCents": 11200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 253
+    },
+    {
+      "id": "b210",
+      "groupSize": 2,
+      "pricePerTicketCents": 11200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 254
+    },
+    {
+      "id": "b212",
+      "groupSize": 2,
+      "pricePerTicketCents": 11200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 255
+    },
+    {
+      "id": "b043",
+      "groupSize": 1,
+      "pricePerTicketCents": 11200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 256
+    },
+    {
+      "id": "b275",
+      "groupSize": 1,
+      "pricePerTicketCents": 11200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 257
+    },
+    {
+      "id": "b321",
+      "groupSize": 1,
+      "pricePerTicketCents": 11200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 258
+    },
+    {
+      "id": "b291",
+      "groupSize": 2,
+      "pricePerTicketCents": 11100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 259
+    },
+    {
+      "id": "b181",
+      "groupSize": 4,
+      "pricePerTicketCents": 11000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 260
+    },
+    {
+      "id": "b394",
+      "groupSize": 2,
+      "pricePerTicketCents": 11000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 261
+    },
+    {
+      "id": "b025",
+      "groupSize": 2,
+      "pricePerTicketCents": 10900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 262
+    },
+    {
+      "id": "b054",
+      "groupSize": 2,
+      "pricePerTicketCents": 10900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 263
+    },
+    {
+      "id": "b214",
+      "groupSize": 2,
+      "pricePerTicketCents": 10800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 264
+    },
+    {
+      "id": "b230",
+      "groupSize": 2,
+      "pricePerTicketCents": 10800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 265
+    },
+    {
+      "id": "b173",
+      "groupSize": 2,
+      "pricePerTicketCents": 10700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 266
+    },
+    {
+      "id": "b277",
+      "groupSize": 2,
+      "pricePerTicketCents": 10700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 267
+    },
+    {
+      "id": "b334",
+      "groupSize": 2,
+      "pricePerTicketCents": 10700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 268
+    },
+    {
+      "id": "b356",
+      "groupSize": 2,
+      "pricePerTicketCents": 10700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 269
+    },
+    {
+      "id": "b163",
+      "groupSize": 2,
+      "pricePerTicketCents": 10600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 270
+    },
+    {
+      "id": "b208",
+      "groupSize": 2,
+      "pricePerTicketCents": 10600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 271
+    },
+    {
+      "id": "b135",
+      "groupSize": 2,
+      "pricePerTicketCents": 10400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 272
+    },
+    {
+      "id": "b387",
+      "groupSize": 2,
+      "pricePerTicketCents": 10400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 273
+    },
+    {
+      "id": "b297",
+      "groupSize": 1,
+      "pricePerTicketCents": 10400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 274
+    },
+    {
+      "id": "b066",
+      "groupSize": 2,
+      "pricePerTicketCents": 10300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 275
+    },
+    {
+      "id": "b232",
+      "groupSize": 2,
+      "pricePerTicketCents": 10300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 276
+    },
+    {
+      "id": "b308",
+      "groupSize": 3,
+      "pricePerTicketCents": 10100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 277
+    },
+    {
+      "id": "b315",
+      "groupSize": 2,
+      "pricePerTicketCents": 10100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 278
+    },
+    {
+      "id": "b395",
+      "groupSize": 2,
+      "pricePerTicketCents": 10100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 279
+    },
+    {
+      "id": "b222",
+      "groupSize": 2,
+      "pricePerTicketCents": 10000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 280
+    },
+    {
+      "id": "b016",
+      "groupSize": 1,
+      "pricePerTicketCents": 10000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 281
+    },
+    {
+      "id": "b137",
+      "groupSize": 2,
+      "pricePerTicketCents": 9900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 282
+    },
+    {
+      "id": "b261",
+      "groupSize": 2,
+      "pricePerTicketCents": 9900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 283
+    },
+    {
+      "id": "b307",
+      "groupSize": 2,
+      "pricePerTicketCents": 9900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 284
+    },
+    {
+      "id": "b056",
+      "groupSize": 1,
+      "pricePerTicketCents": 9900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 285
+    },
+    {
+      "id": "b148",
+      "groupSize": 3,
+      "pricePerTicketCents": 9800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 286
+    },
+    {
+      "id": "b117",
+      "groupSize": 2,
+      "pricePerTicketCents": 9800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 287
+    },
+    {
+      "id": "b153",
+      "groupSize": 2,
+      "pricePerTicketCents": 9800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 288
+    },
+    {
+      "id": "b047",
+      "groupSize": 2,
+      "pricePerTicketCents": 9700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 289
+    },
+    {
+      "id": "b103",
+      "groupSize": 2,
+      "pricePerTicketCents": 9700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 290
+    },
+    {
+      "id": "b283",
+      "groupSize": 2,
+      "pricePerTicketCents": 9700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 291
+    },
+    {
+      "id": "b115",
+      "groupSize": 3,
+      "pricePerTicketCents": 9600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 292
+    },
+    {
+      "id": "b058",
+      "groupSize": 2,
+      "pricePerTicketCents": 9600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 293
+    },
+    {
+      "id": "b177",
+      "groupSize": 2,
+      "pricePerTicketCents": 9600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 294
+    },
+    {
+      "id": "b199",
+      "groupSize": 2,
+      "pricePerTicketCents": 9600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 295
+    },
+    {
+      "id": "b347",
+      "groupSize": 2,
+      "pricePerTicketCents": 9600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 296
+    },
+    {
+      "id": "b219",
+      "groupSize": 1,
+      "pricePerTicketCents": 9600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 297
+    },
+    {
+      "id": "b024",
+      "groupSize": 2,
+      "pricePerTicketCents": 9500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 298
+    },
+    {
+      "id": "b209",
+      "groupSize": 2,
+      "pricePerTicketCents": 9400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 299
+    },
+    {
+      "id": "b363",
+      "groupSize": 2,
+      "pricePerTicketCents": 9400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 300
+    },
+    {
+      "id": "b372",
+      "groupSize": 3,
+      "pricePerTicketCents": 9300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 301
+    },
+    {
+      "id": "b002",
+      "groupSize": 2,
+      "pricePerTicketCents": 9300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 302
+    },
+    {
+      "id": "b392",
+      "groupSize": 2,
+      "pricePerTicketCents": 9300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 303
+    },
+    {
+      "id": "b322",
+      "groupSize": 2,
+      "pricePerTicketCents": 9200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 304
+    },
+    {
+      "id": "b196",
+      "groupSize": 3,
+      "pricePerTicketCents": 9100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 305
+    },
+    {
+      "id": "b302",
+      "groupSize": 3,
+      "pricePerTicketCents": 9100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 306
+    },
+    {
+      "id": "b326",
+      "groupSize": 2,
+      "pricePerTicketCents": 9100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 307
+    },
+    {
+      "id": "b122",
+      "groupSize": 2,
+      "pricePerTicketCents": 9000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 308
+    },
+    {
+      "id": "b143",
+      "groupSize": 2,
+      "pricePerTicketCents": 9000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 309
+    },
+    {
+      "id": "b089",
+      "groupSize": 1,
+      "pricePerTicketCents": 8900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 310
+    },
+    {
+      "id": "b221",
+      "groupSize": 1,
+      "pricePerTicketCents": 8800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 311
+    },
+    {
+      "id": "b234",
+      "groupSize": 2,
+      "pricePerTicketCents": 8700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 312
+    },
+    {
+      "id": "b353",
+      "groupSize": 1,
+      "pricePerTicketCents": 8700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 313
+    },
+    {
+      "id": "b018",
+      "groupSize": 2,
+      "pricePerTicketCents": 8600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 314
+    },
+    {
+      "id": "b337",
+      "groupSize": 2,
+      "pricePerTicketCents": 8600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 315
+    },
+    {
+      "id": "b293",
+      "groupSize": 3,
+      "pricePerTicketCents": 8500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 316
+    },
+    {
+      "id": "b313",
+      "groupSize": 2,
+      "pricePerTicketCents": 8500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 317
+    },
+    {
+      "id": "b110",
+      "groupSize": 2,
+      "pricePerTicketCents": 8400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 318
+    },
+    {
+      "id": "b197",
+      "groupSize": 2,
+      "pricePerTicketCents": 8400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 319
+    },
+    {
+      "id": "b238",
+      "groupSize": 2,
+      "pricePerTicketCents": 8400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 320
+    },
+    {
+      "id": "b013",
+      "groupSize": 1,
+      "pricePerTicketCents": 8400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 321
+    },
+    {
+      "id": "b067",
+      "groupSize": 2,
+      "pricePerTicketCents": 8300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 322
+    },
+    {
+      "id": "b193",
+      "groupSize": 2,
+      "pricePerTicketCents": 8300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 323
+    },
+    {
+      "id": "b033",
+      "groupSize": 2,
+      "pricePerTicketCents": 8200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 324
+    },
+    {
+      "id": "b144",
+      "groupSize": 4,
+      "pricePerTicketCents": 8100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 325
+    },
+    {
+      "id": "b060",
+      "groupSize": 2,
+      "pricePerTicketCents": 8100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 326
+    },
+    {
+      "id": "b064",
+      "groupSize": 2,
+      "pricePerTicketCents": 8100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 327
+    },
+    {
+      "id": "b028",
+      "groupSize": 3,
+      "pricePerTicketCents": 8000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 328
+    },
+    {
+      "id": "b264",
+      "groupSize": 2,
+      "pricePerTicketCents": 8000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 329
+    },
+    {
+      "id": "b346",
+      "groupSize": 1,
+      "pricePerTicketCents": 8000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 330
+    },
+    {
+      "id": "b151",
+      "groupSize": 2,
+      "pricePerTicketCents": 7800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 331
+    },
+    {
+      "id": "b161",
+      "groupSize": 2,
+      "pricePerTicketCents": 7800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 332
+    },
+    {
+      "id": "b287",
+      "groupSize": 4,
+      "pricePerTicketCents": 7700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 333
+    },
+    {
+      "id": "b282",
+      "groupSize": 3,
+      "pricePerTicketCents": 7700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 334
+    },
+    {
+      "id": "b220",
+      "groupSize": 2,
+      "pricePerTicketCents": 7700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 335
+    },
+    {
+      "id": "b332",
+      "groupSize": 2,
+      "pricePerTicketCents": 7700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 336
+    },
+    {
+      "id": "b190",
+      "groupSize": 1,
+      "pricePerTicketCents": 7700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 337
+    },
+    {
+      "id": "b050",
+      "groupSize": 2,
+      "pricePerTicketCents": 7600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 338
+    },
+    {
+      "id": "b390",
+      "groupSize": 2,
+      "pricePerTicketCents": 7600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 339
+    },
+    {
+      "id": "b073",
+      "groupSize": 4,
+      "pricePerTicketCents": 7500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 340
+    },
+    {
+      "id": "b170",
+      "groupSize": 2,
+      "pricePerTicketCents": 7500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 341
+    },
+    {
+      "id": "b286",
+      "groupSize": 2,
+      "pricePerTicketCents": 7500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 342
+    },
+    {
+      "id": "b311",
+      "groupSize": 2,
+      "pricePerTicketCents": 7400,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 343
+    },
+    {
+      "id": "b344",
+      "groupSize": 2,
+      "pricePerTicketCents": 7200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 344
+    },
+    {
+      "id": "b109",
+      "groupSize": 4,
+      "pricePerTicketCents": 7100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 345
+    },
+    {
+      "id": "b006",
+      "groupSize": 2,
+      "pricePerTicketCents": 7100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 346
+    },
+    {
+      "id": "b136",
+      "groupSize": 2,
+      "pricePerTicketCents": 7100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 347
+    },
+    {
+      "id": "b154",
+      "groupSize": 2,
+      "pricePerTicketCents": 7100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 348
+    },
+    {
+      "id": "b240",
+      "groupSize": 2,
+      "pricePerTicketCents": 7100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 349
+    },
+    {
+      "id": "b008",
+      "groupSize": 2,
+      "pricePerTicketCents": 7000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 350
+    },
+    {
+      "id": "b278",
+      "groupSize": 2,
+      "pricePerTicketCents": 7000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 351
+    },
+    {
+      "id": "b082",
+      "groupSize": 2,
+      "pricePerTicketCents": 6900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 352
+    },
+    {
+      "id": "b048",
+      "groupSize": 3,
+      "pricePerTicketCents": 6800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 353
+    },
+    {
+      "id": "b253",
+      "groupSize": 2,
+      "pricePerTicketCents": 6800,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 354
+    },
+    {
+      "id": "b021",
+      "groupSize": 2,
+      "pricePerTicketCents": 6600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 355
+    },
+    {
+      "id": "b068",
+      "groupSize": 2,
+      "pricePerTicketCents": 6600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 356
+    },
+    {
+      "id": "b396",
+      "groupSize": 2,
+      "pricePerTicketCents": 6600,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 357
+    },
+    {
+      "id": "b081",
+      "groupSize": 4,
+      "pricePerTicketCents": 6500,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 358
+    },
+    {
+      "id": "b211",
+      "groupSize": 2,
+      "pricePerTicketCents": 6300,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 359
+    },
+    {
+      "id": "b093",
+      "groupSize": 2,
+      "pricePerTicketCents": 6200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 360
+    },
+    {
+      "id": "b107",
+      "groupSize": 2,
+      "pricePerTicketCents": 6200,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 361
+    },
+    {
+      "id": "b382",
+      "groupSize": 3,
+      "pricePerTicketCents": 6100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 362
+    },
+    {
+      "id": "b085",
+      "groupSize": 2,
+      "pricePerTicketCents": 6100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 363
+    },
+    {
+      "id": "b126",
+      "groupSize": 2,
+      "pricePerTicketCents": 6100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 364
+    },
+    {
+      "id": "b174",
+      "groupSize": 2,
+      "pricePerTicketCents": 6100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 365
+    },
+    {
+      "id": "b192",
+      "groupSize": 1,
+      "pricePerTicketCents": 6100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 366
+    },
+    {
+      "id": "b339",
+      "groupSize": 1,
+      "pricePerTicketCents": 6100,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 367
+    },
+    {
+      "id": "b369",
+      "groupSize": 3,
+      "pricePerTicketCents": 6000,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 368
+    },
+    {
+      "id": "b096",
+      "groupSize": 3,
+      "pricePerTicketCents": 5900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 369
+    },
+    {
+      "id": "b146",
+      "groupSize": 3,
+      "pricePerTicketCents": 5900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 370
+    },
+    {
+      "id": "b242",
+      "groupSize": 2,
+      "pricePerTicketCents": 5900,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 371
+    },
+    {
+      "id": "b022",
+      "groupSize": 2,
+      "pricePerTicketCents": 5700,
+      "tierPreference": {
+        "type": "any"
+      },
+      "order": 372
+    }
+  ],
+  "autoBids": {}
+}
