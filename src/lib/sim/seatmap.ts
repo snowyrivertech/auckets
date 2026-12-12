@@ -572,3 +572,84 @@ export function filterSeatMapView(view: SeatMapView, keep: (row: SeatMapRow) => 
   }));
   return { ...view, rows, offers, placedSeats, emptySeats, heldSeats };
 }
+
+// --- the row plan -----------------------------------------------------------
+
+// Cope's row table (his Section 107 report): every row in seat-rank order
+// with what's on sale, its parity, where it starts filling, and — after a
+// run — the offers that took it, in the order they were seated (offer rank),
+// each with its side of the row and its seats. Built from the same view the
+// map draws, so the two can't disagree. Pure.
+
+export const LEAN_SHORT: Record<VenueRow["lean"], string> = {
+  CENTER: "Middle out",
+  LEFT: "Centre-aisle end",
+  RIGHT: "Centre-aisle end",
+  DUAL_AISLE: "Both aisles",
+};
+
+export type RowPlanPlacement = {
+  offer: number; // index into view.offers
+  offerRank: number;
+  groupSize: number;
+  priceCents: number;
+  // Which half of the row the group sits in: L = toward seat index 0 (the
+  // row's first-listed seat), R = toward the last, C = across the middle.
+  side: "L" | "R" | "C";
+  seats: string; // "101–104", or one seat number
+};
+
+export type RowPlanLine = {
+  row: number; // index into view.rows
+  rowRank: number;
+  section: string;
+  rowName: string;
+  tier?: string;
+  onSale: number; // the row's cap: seats minus holds
+  held: number;
+  parity?: "ODD" | "EVEN";
+  launch: string; // LEAN_SHORT, or "General admission"
+  filled: number;
+  placements: RowPlanPlacement[]; // best offer rank first
+};
+
+export function rowPlan(view: SeatMapView): RowPlanLine[] {
+  return view.rows.map((r, row) => {
+    const held = r.seats.filter((c) => c === SEAT_HELD).length;
+    const spans = new Map<number, number[]>(); // offer index → seat positions
+    r.seats.forEach((code, pos) => {
+      if (code >= 0) spans.set(code, [...(spans.get(code) ?? []), pos]);
+    });
+    const mid = (r.seats.length - 1) / 2;
+    const placements: RowPlanPlacement[] = [...spans.entries()].map(([offer, positions]) => {
+      const o = view.offers[offer]!;
+      const first = positions[0]!;
+      const last = positions[positions.length - 1]!;
+      const centre = (first + last) / 2;
+      const a = r.seatNumbers[first] ?? "";
+      const b = r.seatNumbers[last] ?? "";
+      return {
+        offer,
+        offerRank: o.offerRank,
+        groupSize: positions.length,
+        priceCents: o.priceCents,
+        side: centre < mid ? "L" : centre > mid ? "R" : "C",
+        seats: r.isGa ? `${positions.length} GA` : first === last ? a : `${a}–${b}`,
+      };
+    });
+    placements.sort((x, y) => x.offerRank - y.offerRank);
+    return {
+      row,
+      rowRank: r.rowRank,
+      section: r.section,
+      rowName: r.rowName,
+      ...(r.tier !== undefined && { tier: r.tier }),
+      onSale: r.seats.length - held,
+      held,
+      ...(r.parity !== undefined && { parity: r.parity }),
+      launch: r.isGa ? "General admission" : LEAN_SHORT[r.lean],
+      filled: placements.reduce((s, p) => s + p.groupSize, 0),
+      placements,
+    };
+  });
+}

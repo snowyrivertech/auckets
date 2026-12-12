@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { runScenario } from "./run";
 import { libraryPool, libraryVenue } from "./library";
-import { binIndexFor, buildRoomView, buildSeatMapView, fillOrder, filterSeatMapView, priceBins, quantileBins, roomRules, seatingChart, summariseSections, SEAT_EMPTY, SEAT_HELD, type SeatMapView } from "./seatmap";
+import { binIndexFor, buildRoomView, buildSeatMapView, fillOrder, filterSeatMapView, priceBins, quantileBins, roomRules, rowPlan, seatingChart, summariseSections, SEAT_EMPTY, SEAT_HELD, type SeatMapView } from "./seatmap";
 import { offer, row, venue } from "./test-helpers";
 import type { Scenario } from "./types";
 import { applyShowOverlay } from "./venue";
@@ -385,5 +385,59 @@ describe("summariseSections / filterSeatMapView", () => {
 
   it("bins section averages with the same seat-weighted scale", () => {
     expect(quantileBins([[4000, 100], [9000, 100], [20000, 0]], 5).map((b) => b.maxCents)).toEqual([4000, 9000]);
+  });
+});
+
+describe("rowPlan", () => {
+  it("lists every row in seat-rank order with its cap, parity, launch and who took it", () => {
+    const plan = rowPlan(build());
+    expect(plan.map((l) => [l.rowRank, l.onSale, l.held, l.parity, l.launch, l.filled])).toEqual([
+      [1, 3, 1, "ODD", "Centre-aisle end", 3],
+      [2, 4, 0, "EVEN", "Centre-aisle end", 4],
+      [3, 3, 0, "ODD", "Centre-aisle end", 0],
+    ]);
+    expect(plan[0]!.placements).toEqual([{ offer: 0, offerRank: 1, groupSize: 3, priceCents: 12000, side: "R", seats: "2–4" }]);
+    // Best offer rank first, whatever order the seats went in — here the
+    // waterfalled #2 was seated after #3, so #3 holds the row's first seats.
+    expect(plan[1]!.placements.map((p) => [p.offerRank, p.side, p.seats])).toEqual([
+      [2, "R", "3–4"],
+      [3, "L", "1–2"],
+    ]);
+  });
+
+  it("an empty room has the rows and no placements", () => {
+    const plan = rowPlan(buildRoomView(applyShowOverlay(v, scenario.show).venue));
+    expect(plan.map((l) => l.onSale)).toEqual([3, 4, 3]);
+    expect(plan.every((l) => l.filled === 0 && l.placements.length === 0)).toBe(true);
+  });
+
+  it("a group across the middle is C, one seat reads as itself, GA says so", () => {
+    const view: SeatMapView = {
+      policy: "greedy",
+      seed: 1,
+      rows: [
+        { id: "r", rowRank: 1, area: "orchestra", section: "S", rowName: "A", lean: "CENTER", parity: "ODD", seatNumbers: ["1", "2", "3", "4", "5"], seats: [1, 0, 0, 0, SEAT_EMPTY] },
+        { id: "g", rowRank: 2, area: "pit", section: "Pit", rowName: "GA", isGa: true, lean: "LEFT", seatNumbers: ["1", "2", "3"], seats: [2, 2, SEAT_EMPTY] },
+      ],
+      offers: [
+        { id: "x", offerRank: 1, groupSize: 3, priceCents: 9000, preference: "any section", outcome: "placed", rowRank: 1, rowLabel: "S A" },
+        { id: "y", offerRank: 2, groupSize: 1, priceCents: 8000, preference: "any section", outcome: "placed", rowRank: 1, rowLabel: "S A" },
+        { id: "z", offerRank: 3, groupSize: 2, priceCents: 7000, preference: "any section", outcome: "placed", rowRank: 2, rowLabel: "Pit GA" },
+      ],
+      unseated: [],
+      totalOffers: 3,
+      placedSeats: 6,
+      emptySeats: 2,
+      heldSeats: 0,
+    };
+    const plan = rowPlan(view);
+    expect(plan[0]!.placements.map((p) => [p.offerRank, p.side, p.seats])).toEqual([
+      [1, "C", "2–4"],
+      [2, "L", "1"],
+    ]);
+    expect(plan[0]!.launch).toBe("Middle out");
+    expect(plan[1]!.launch).toBe("General admission");
+    expect(plan[1]!.placements[0]!.seats).toBe("2 GA");
+    expect(plan[1]!.parity).toBeUndefined();
   });
 });

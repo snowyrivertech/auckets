@@ -189,4 +189,43 @@ describe("SimulationSeatMap", () => {
     expect(tip).toContain("Seat rank #1");
     act(() => root.unmount());
   });
+
+  it("Row plan: the rows as a table — cap, parity, fills from, and who took each row, linked to the offer list", () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => root.render(<SimulationSeatMap view={view()} />));
+    const planBtn = [...container.querySelectorAll("button")].find((b) => b.textContent === "Row plan")!;
+    act(() => {
+      planBtn.click();
+    });
+    expect(container.querySelector("[data-seat]")).toBeNull(); // the map gives way to the table
+    const rows = [...container.querySelectorAll("[data-plan-row]")].map((r) => [...r.querySelectorAll("td")].map((td) => td.textContent));
+    expect(rows).toEqual([
+      ["#1", "center A", "3 +1h", "Odd", "Centre-aisle end", "3/3", "#1 ×3 $120.00 R 2–4"],
+      ["#2", "center B", "4", "Even", "Centre-aisle end", "4/4", "#2 ×2 $90.00 R 3–4 | #3 ×2 $70.00 L 1–2"],
+      ["#3", "center C", "3", "Odd", "Centre-aisle end", "0/3 · 3 empty", ""],
+    ]);
+    // Hover an offer in the table → its line in the offer list is marked.
+    act(() => {
+      container!.querySelector('[data-plan-offer="2"]')!.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+    });
+    expect((container.querySelector('[data-offer="2"]') as HTMLElement).style.background).not.toBe("transparent");
+    act(() => root.unmount());
+  });
+
+  it("Row plan on the empty room: the rows only, no fill columns", () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => root.render(<SimulationSeatMap view={buildRoomView(applyShowOverlay(v, scenario.show).venue)} />));
+    act(() => {
+      [...container!.querySelectorAll("button")].find((b) => b.textContent === "Row plan")!.click();
+    });
+    expect([...container.querySelectorAll("th")].map((t) => t.textContent)).toEqual(["Rank", "Row", "Cap", "Parity", "Fills from"]);
+    expect(container.querySelectorAll("[data-plan-row]")).toHaveLength(3);
+    act(() => root.unmount());
+  });
 });
