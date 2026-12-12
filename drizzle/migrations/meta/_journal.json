@@ -50,6 +50,13 @@
       "when": 1781189859453,
       "tag": "0006_recovering_claim",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797043321925,
+      "tag": "0007_enable_rls_all_tables",
+      "breakpoints": true
     }
   ]
 }
