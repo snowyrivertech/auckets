@@ -364,6 +364,7 @@ function fillRow(row: VenueRow, initialRuns: Run[], pool: RankedOffer[], selecti
       run.positions,
       sels.map((s) => ({ id: s.offer.id, groupSize: s.offer.groupSize })),
       lean,
+      row.aisleStart,
     );
     for (const p of placements) {
       positionsByOffer.set(p.offerId, p.positions);

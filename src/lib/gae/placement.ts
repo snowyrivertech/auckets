@@ -34,7 +34,9 @@
 //                the left aisle, rank 1 at the right aisle, rank 2
 //                next-from-left (adjacent to rank 0 on its right),
 //                rank 3 next-from-right (adjacent to rank 1 on its left),
-//                alternating inward.
+//                alternating inward. With aisleStart "RIGHT" the same
+//                pattern mirrored: rank 0 at the right aisle, rank 1 at
+//                the left (Cope's alternating pointer, 2026-12).
 //
 // These two patterns (CENTER and DUAL_AISLE) are MVP interpretations of
 // spec language that didn't pin down the exact algorithm. If a venue
@@ -71,6 +73,7 @@ export function placeInRun(
   runPositions: ReadonlyArray<number>,
   groups: ReadonlyArray<PlacementGroup>,
   lean: Lean,
+  aisleStart: "LEFT" | "RIGHT" = "LEFT",
 ): RunPlacement[] {
   if (groups.length === 0) return [];
   switch (lean) {
@@ -81,7 +84,7 @@ export function placeInRun(
     case "CENTER":
       return placeCenter(runPositions, groups);
     case "DUAL_AISLE":
-      return placeDualAisle(runPositions, groups);
+      return placeDualAisle(runPositions, groups, aisleStart === "RIGHT");
   }
 }
 
@@ -155,13 +158,14 @@ function placeCenter(
 function placeDualAisle(
   runPositions: ReadonlyArray<number>,
   groups: ReadonlyArray<PlacementGroup>,
+  startRight: boolean,
 ): RunPlacement[] {
   const result: RunPlacement[] = [];
   let leftCursor = 0;
   let rightCursor = runPositions.length;
   for (let i = 0; i < groups.length; i++) {
     const g = groups[i]!;
-    if (i % 2 === 0) {
+    if ((i % 2 === 0) !== startRight) {
       result.push({
         offerId: g.id,
         positions: runPositions.slice(leftCursor, leftCursor + g.groupSize),

@@ -65,6 +65,7 @@ export type SeatMapRow = {
   isGa?: boolean;
   unit?: boolean; // a table or box (the engine's isAtomicUnit)
   lean: VenueRow["lean"];
+  aisleStart?: "RIGHT"; // DUAL_AISLE rows that start from the right aisle (LEFT is the default, so it's left out)
   // Of the seats on sale (capacity minus holds) — the parity the engine
   // reasons about, not the printed row's. Absent on GA rows, where it
   // means nothing.
@@ -191,6 +192,7 @@ function viewRowsOf(rows: VenueRow[], venue: SimVenue, occupant: Map<string, num
       ...(r.isGa && { isGa: true }),
       ...(isAtomicUnit(r) && { unit: true }),
       lean: r.lean,
+      ...(r.lean === "DUAL_AISLE" && r.aisleStart === "RIGHT" && { aisleStart: "RIGHT" as const }),
       ...(r.isGa !== true && { parity: onSale % 2 === 0 ? ("EVEN" as const) : ("ODD" as const) }),
       ...(venue.holdLabels?.[r.id] !== undefined && { holdLabel: venue.holdLabels[r.id] }),
       seatNumbers: r.seatNumbers,
@@ -209,7 +211,7 @@ function viewRowsOf(rows: VenueRow[], venue: SimVenue, occupant: Map<string, num
 // a row into runs, filled left run first. Held seats are -1. Real groups
 // take a contiguous block in the same order, so this is the picture, not a
 // promise about where a group of four lands.
-export function fillOrder(lean: VenueRow["lean"], seats: number[], isGa = false): number[] {
+export function fillOrder(lean: VenueRow["lean"], seats: number[], isGa = false, aisleStart?: VenueRow["aisleStart"]): number[] {
   const order = seats.map(() => -1);
   const runs: number[][] = [];
   let run: number[] = [];
@@ -223,7 +225,7 @@ export function fillOrder(lean: VenueRow["lean"], seats: number[], isGa = false)
   let next = 1;
   for (const positions of runs) {
     const singles = positions.map((_, k) => ({ id: String(k), groupSize: 1 }));
-    for (const placed of placeInRun(positions, singles, isGa ? "LEFT" : lean)) {
+    for (const placed of placeInRun(positions, singles, isGa ? "LEFT" : lean, aisleStart)) {
       for (const pos of placed.positions) order[pos] = next++;
     }
   }
@@ -237,6 +239,12 @@ export const LEAN_LABEL: Record<VenueRow["lean"], string> = {
   DUAL_AISLE: "fills from both aisles inward",
 };
 
+// LEAN_LABEL for one row: a dual-aisle row says which aisle goes first.
+export function leanLabel(row: Pick<SeatMapRow, "lean" | "aisleStart">): string {
+  if (row.lean !== "DUAL_AISLE") return LEAN_LABEL[row.lean];
+  return `${LEAN_LABEL.DUAL_AISLE}, ${row.aisleStart === "RIGHT" ? "right" : "left"} aisle first`;
+}
+
 // What a venue person needs to know about how the engine will fill this
 // room, in numbers the page turns into sentences. Seated rows only for the
 // lean and parity counts; GA pens and tables/boxes are called out apart.
@@ -249,6 +257,7 @@ export type RoomRules = {
   bestRank: number;
   worstRank: number;
   leans: Record<VenueRow["lean"], number>;
+  dualAisleRightStart: number; // of leans.DUAL_AISLE, rows whose best group takes the right aisle
   evenRows: number;
   oddRows: number;
   singleRows: number;
@@ -261,11 +270,15 @@ export function roomRules(venue: SimVenue): RoomRules {
   const parity = venueParitySummary(venue)[0]!;
   const leans: RoomRules["leans"] = { CENTER: 0, LEFT: 0, RIGHT: 0, DUAL_AISLE: 0 };
   let unitRows = 0;
+  let dualAisleRightStart = 0;
   const tierRows = new Map<string, { rows: number; seats: number }>();
   const holds = new Map<string, number>();
   for (const r of rows) {
     if (isAtomicUnit(r)) unitRows++;
-    else if (r.isGa !== true) leans[r.lean]++;
+    else if (r.isGa !== true) {
+      leans[r.lean]++;
+      if (r.lean === "DUAL_AISLE" && r.aisleStart === "RIGHT") dualAisleRightStart++;
+    }
     if (r.tier !== undefined) {
       const t = tierRows.get(r.tier) ?? { rows: 0, seats: 0 };
       t.rows++;
@@ -287,6 +300,7 @@ export function roomRules(venue: SimVenue): RoomRules {
     bestRank: Math.min(...ranks),
     worstRank: Math.max(...ranks),
     leans,
+    dualAisleRightStart,
     evenRows: parity.evenRows,
     oddRows: parity.oddRows,
     singleRows: parity.singleRows,
@@ -647,7 +661,7 @@ export function rowPlan(view: SeatMapView): RowPlanLine[] {
       onSale: r.seats.length - held,
       held,
       ...(r.parity !== undefined && { parity: r.parity }),
-      launch: r.isGa ? "General admission" : LEAN_SHORT[r.lean],
+      launch: r.isGa ? "General admission" : r.lean === "DUAL_AISLE" ? `Both aisles, ${r.aisleStart === "RIGHT" ? "right" : "left"} first` : LEAN_SHORT[r.lean],
       filled: placements.reduce((s, p) => s + p.groupSize, 0),
       placements,
     };

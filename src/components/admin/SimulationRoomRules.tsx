@@ -16,7 +16,14 @@ export function SimulationRoomRules({ rules }: { rules: RoomRules }) {
   const leanParts = [
     rules.leans.CENTER > 0 && `${plural(rules.leans.CENTER, "row")} fill from the middle out — the best group in a row sits in the centre, the next to its left, the next to its right`,
     rules.leans.LEFT + rules.leans.RIGHT > 0 && `${plural(rules.leans.LEFT + rules.leans.RIGHT, "side row")} fill toward the centre aisle — the best group in the row sits nearest the middle of the house`,
-    rules.leans.DUAL_AISLE > 0 && `${plural(rules.leans.DUAL_AISLE, "row")} fill from both aisles inward`,
+    rules.leans.DUAL_AISLE > 0 &&
+      `${plural(rules.leans.DUAL_AISLE, "row")} fill from both aisles inward — the best group in the row takes one aisle, the next the other, and so on toward the middle${
+        rules.dualAisleRightStart === 0
+          ? "; each starts at the left aisle"
+          : rules.dualAisleRightStart === rules.leans.DUAL_AISLE
+            ? "; each starts at the right aisle"
+            : `; ${n(rules.leans.DUAL_AISLE - rules.dualAisleRightStart)} start at the left aisle and ${n(rules.dualAisleRightStart)} at the right, as the venue sets row by row`
+      }`,
   ].filter((x): x is string => typeof x === "string");
 
   return (

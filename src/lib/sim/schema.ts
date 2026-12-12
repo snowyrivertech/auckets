@@ -13,6 +13,7 @@ const RowSchema = z.strictObject({
   capacity: z.number().int().nonnegative(),
   parity: z.enum(["ODD", "EVEN"]),
   lean: z.enum(["CENTER", "LEFT", "RIGHT", "DUAL_AISLE"]),
+  aisleStart: z.enum(["LEFT", "RIGHT"]).optional(),
   seatNumbers: z.array(z.string().min(1)),
   holds: z.array(z.string()),
   tier: z.string().min(1).optional(),

@@ -627,3 +627,28 @@ describe("launchPad — lean-aware placement", () => {
     expect(seatsOf("B")).toEqual(["7", "8", "9", "10"]);
   });
 });
+
+describe("launchPad — DUAL_AISLE rows that alternate their starting aisle", () => {
+  // Rows 1–2 of Cope's Section 107 report (Daikin Park, 2026-03-09): row 1
+  // launches from the left aisle, row 2 from the right, and a row's last gap
+  // goes to the next offer that fits it (his #19, a single, closes row 2).
+  it("reproduces his rows 1 and 2 seat for seat", () => {
+    const row1 = { ...makeRow({ id: "1", rowRank: 1, capacity: 9, lean: "DUAL_AISLE" }), aisleStart: "LEFT" as const };
+    const row2 = { ...makeRow({ id: "2", rowRank: 2, capacity: 10, lean: "DUAL_AISLE" }), aisleStart: "RIGHT" as const };
+    const bids: [string, number, number][] = [
+      ["244", 200, 2], ["225", 199, 4], ["336", 199, 3], ["294", 198, 3], ["080", 197, 2],
+      ["341", 197, 2], ["061", 196, 2], ["072", 196, 2], ["348", 193, 1],
+    ];
+    const offers = bids.map(([id, dollars, groupSize], i) =>
+      makeOffer({ id, pricePerTicketCents: dollars * 100, groupSize, submittedAt: new Date(Date.UTC(2026, 0, 1, 0, 0, i)) }),
+    );
+    const { assignments } = launchPad(makeVenue([row1, row2]), offers);
+    const seatsOf = (id: string): string => {
+      const s = assignments.filter((a) => a.offerId === id).map((a) => Number(a.seatNumber)).sort((x, y) => x - y);
+      return `${assignments.find((a) => a.offerId === id)?.venueRowId} ${s[0]}-${s[s.length - 1]}`;
+    };
+    expect(["244", "225", "336"].map(seatsOf)).toEqual(["1 1-2", "1 6-9", "1 3-5"]);
+    expect(["294", "080", "341", "061", "348"].map(seatsOf)).toEqual(["2 8-10", "2 1-2", "2 6-7", "2 3-4", "2 5-5"]);
+    expect(assignments.some((a) => a.offerId === "072")).toBe(false); // a pair can't fit row 2's last seat
+  });
+});

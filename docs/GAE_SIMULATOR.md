@@ -385,7 +385,7 @@ S1 alone lets the team enter a group-size mix and see the fill report. S2 adds r
 - `sections` — the same room one block per section (`summariseSections`), shaded by best seat rank.
 - `rules` — `roomRules(venue)`: rows and rank range, seats on sale / held / GA, leans (how many rows fill from the middle out vs toward the centre aisle vs from both aisles), odd / even / single rows, tiers with floors, holds by reason. The page turns these into the numbered "How this room fills" list; the odd/even item says in so many words that parity steering is still open (Q2), so the demo can't be read as promising it.
 
-`fillOrder(lean, seats)` gives the order a row's seats would fill for a row of singles, worked out by running `placeInRun` itself so the picture can't drift from the engine: LEFT front-to-back, RIGHT back-to-front, CENTER middle-out, DUAL_AISLE both aisles inward, restarting at each run around a hold. The hover card reads "3rd of 8 to fill in this row — it fills from the middle out". It is the picture, not a promise about where a group of four lands.
+`fillOrder(lean, seats, isGa, aisleStart)` gives the order a row's seats would fill for a row of singles, worked out by running `placeInRun` itself so the picture can't drift from the engine: LEFT front-to-back, RIGHT back-to-front, CENTER middle-out, DUAL_AISLE both aisles inward (from the right aisle first when the row's `aisleStart` is RIGHT, ADR-0021), restarting at each run around a hold. The hover card reads "3rd of 8 to fill in this row — it fills from the middle out". It is the picture, not a promise about where a group of four lands.
 
 ---
 

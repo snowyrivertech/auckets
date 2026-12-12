@@ -34,6 +34,12 @@ export type VenueRow = {
   capacity: number;
   parity: "ODD" | "EVEN";
   lean: "CENTER" | "LEFT" | "RIGHT" | "DUAL_AISLE";
+  // DUAL_AISLE rows only: the aisle the row's best group takes. Absent means
+  // LEFT (the first-listed seat's end), which is the shipped behaviour. A
+  // venue that alternates — Cope's dual-aisle pointer, odd rows from the
+  // left aisle, even rows from the right — says so row by row here; the
+  // engine never infers it. Ignored for every other lean.
+  aisleStart?: "LEFT" | "RIGHT";
   seatNumbers: string[];
   holds: string[];
   tier?: string;
