@@ -23,6 +23,7 @@
 import { memo, useId, useMemo, useRef, useState } from "react";
 
 import { SimulationOfferList } from "@/components/admin/SimulationOfferList";
+import { SimulationRowPlan } from "@/components/admin/SimulationRowPlan";
 import { usd } from "@/lib/sim/format";
 import { binIndexFor, fillOrder, LEAN_LABEL, priceBins, quantileBins, seatingChart, SEAT_EMPTY, SEAT_HELD, type ChartLevel, type ChartUnit, type PriceBin, type SeatMapRow, type SeatMapView } from "@/lib/sim/seatmap";
 
@@ -66,7 +67,7 @@ const WALL_BOX_W = 2; // a wall box is drawn two seats wide, so five of them fit
 // One DOM node pair per seat. Fine for a theatre, not for a stadium.
 export const MAX_DRAWN_SEATS = 6000;
 
-type Layout = "chart" | "rank";
+type Layout = "chart" | "rank" | "plan";
 
 type Hover = { row: number; seat: number; x: number; y: number; below: boolean };
 
@@ -165,7 +166,7 @@ export function SimulationSeatMap({ view }: Props) {
             <strong style={{ color: "var(--fg)" }}>{view.placedSeats.toLocaleString("en-US")}</strong> of {total.toLocaleString("en-US")} seats filled ·{" "}
             {view.emptySeats.toLocaleString("en-US")} empty
             {view.heldSeats > 0 ? ` · ${view.heldSeats.toLocaleString("en-US")} held` : ""} · {view.offers.length.toLocaleString("en-US")} of{" "}
-            {view.totalOffers.toLocaleString("en-US")} offers seated. {layout === "chart" ? "Stage at the top" : "Rows run best seat-rank first"}; hover a seat for what it went for.
+            {view.totalOffers.toLocaleString("en-US")} offers seated. {layout === "chart" ? "Stage at the top; hover a seat for what it went for." : layout === "rank" ? "Rows run best seat-rank first; hover a seat for what it went for." : "The same seats as a table, row by row."}
             {view.offers.some((o) => o.paidCents !== undefined) ? " Shaded by what each fan offered — under the old way they paid face, so the scatter is the point." : ""}
           </>
         )}
@@ -173,16 +174,16 @@ export function SimulationSeatMap({ view }: Props) {
 
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className="flex items-center gap-1">
-          {(["chart", "rank"] as const).map((l) => {
+          {(["chart", "rank", "plan"] as const).map((l) => {
             const on = layout === l;
             return (
               <button key={l} type="button" aria-pressed={on} className="rounded-full border px-2.5 py-0.5 font-sans text-[11px]" style={pill(on)} onClick={() => { setLayout(l); setHover(null); }}>
-                {l === "chart" ? "Seating chart" : "By seat rank"}
+                {l === "chart" ? "Seating chart" : l === "rank" ? "By seat rank" : "Row plan"}
               </button>
             );
           })}
         </span>
-        {!isRoom && (
+        {!isRoom && layout !== "plan" && (
           <span className="flex items-center gap-1">
             <span className="mr-1 font-sans text-[11px]" style={{ color: "var(--fg-subtle)" }}>
               Colour by
@@ -197,10 +198,12 @@ export function SimulationSeatMap({ view }: Props) {
             })}
           </span>
         )}
-        <label className="flex items-center gap-1.5 font-sans text-[11px]" style={{ color: "var(--fg-muted)" }}>
-          <input type="checkbox" checked={ranks} onChange={(e) => setRanks(e.target.checked)} />
-          Show row ranks
-        </label>
+        {layout !== "plan" && (
+          <label className="flex items-center gap-1.5 font-sans text-[11px]" style={{ color: "var(--fg-muted)" }}>
+            <input type="checkbox" checked={ranks} onChange={(e) => setRanks(e.target.checked)} />
+            Show row ranks
+          </label>
+        )}
         {!isRoom && (
           <label className="flex items-center gap-1.5 font-sans text-[11px]" style={{ color: "var(--fg-muted)" }}>
             <input type="checkbox" checked={showOffers} onChange={(e) => setShowOffers(e.target.checked)} />
@@ -209,8 +212,11 @@ export function SimulationSeatMap({ view }: Props) {
         )}
       </div>
 
-      {shade === "rank" ? <Legend bins={rBins} hasHeld={view.heldSeats > 0} title="Seat rank" format={rankRange} invert emptyLabel={isRoom ? "" : "Empty"} /> : <Legend bins={bins} hasHeld={view.heldSeats > 0} />}
+      {layout === "plan" ? (
+        <SimulationRowPlan view={view} active={pinned} onHover={setPinned} />
+      ) : shade === "rank" ? <Legend bins={rBins} hasHeld={view.heldSeats > 0} title="Seat rank" format={rankRange} invert emptyLabel={isRoom ? "" : "Empty"} /> : <Legend bins={bins} hasHeld={view.heldSeats > 0} />}
 
+      {layout !== "plan" && (
       <div ref={wrapRef} className="relative mt-4" data-simmap={uid} onMouseOver={onOver} onMouseMove={onOver} onMouseLeave={() => setHover(null)}>
         {activeCode !== null && (
           // The whole group lights up, so you can see who sat together.
@@ -274,6 +280,7 @@ export function SimulationSeatMap({ view }: Props) {
           </div>
         )}
       </div>
+      )}
 
       {!isRoom && showOffers && (
         <div className="mt-5 border-t pt-4" style={{ borderColor: "var(--border)" }}>
