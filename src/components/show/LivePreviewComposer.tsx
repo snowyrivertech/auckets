@@ -137,16 +137,17 @@ function dialBounds(tierFloorsCents: Record<string, number>): {
   };
 }
 
+// Always wrap in <Elements>, even with no key: the form calls useStripe() /
+// useElements() unconditionally, and those throw outside an <Elements>
+// provider. <Elements stripe={null}> is react-stripe-js's supported "no
+// Stripe" mode — the hooks just return null, and stripeEnabled=false sends
+// the submit down the dev-stub path.
 export function LivePreviewComposer(props: Props) {
-  const stripeEnabled = stripePromise !== null;
-  if (stripeEnabled) {
-    return (
-      <Elements stripe={stripePromise}>
-        <LivePreviewComposerForm {...props} stripeEnabled />
-      </Elements>
-    );
-  }
-  return <LivePreviewComposerForm {...props} stripeEnabled={false} />;
+  return (
+    <Elements stripe={stripePromise}>
+      <LivePreviewComposerForm {...props} stripeEnabled={stripePromise !== null} />
+    </Elements>
+  );
 }
 
 function LivePreviewComposerForm({
