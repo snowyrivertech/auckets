@@ -1,7 +1,7 @@
 /** @vitest-environment node */
 import { describe, expect, it } from "vitest";
 
-import { offerParitySummary, offersFromCsv, parseTierPref, toCents } from "./pool";
+import { offerParitySummary, offersFromCsv, parseTierPref, poolPreview, toCents } from "./pool";
 
 describe("offersFromCsv", () => {
   it("reads Cope's pool sheet layout and ranks by timestamp order", () => {
@@ -39,5 +39,24 @@ describe("offerParitySummary", () => {
     expect(s).toMatchObject({ offers: 4, ticketsRequested: 10, demandMultiple: 0.5, evenOffers: 2, oddOffers: 2, evenTickets: 6, oddTickets: 4 });
     expect(s.byGroupSize[2]!.shareOfOffersPct).toBe(25);
     expect(s.byGroupSize[4]!.shareOfTicketsPct).toBe(40);
+  });
+});
+
+describe("poolPreview", () => {
+  const offers = offersFromCsv("size,price\n2,100\n4,80\n1,60\n");
+  it("numbers the offers in the order given and marks auto-bids and private offers", () => {
+    const p = poolPreview(offers, { [offers[0]!.id]: { capCents: 12000 }, [offers[1]!.id]: { capCents: 9000, kind: "private" } }, 10, 100);
+    expect(p).toMatchObject({ totalOffers: 3, tickets: 7, seatsOnSale: 10 });
+    expect(p.offers.map((o) => o.offerRank)).toEqual([1, 2, 3]);
+    expect(p.offers[0]).toMatchObject({ groupSize: 2, priceCents: 10000, preference: "any section", capCents: 12000 });
+    expect(p.offers[1]).toMatchObject({ privateCents: 9000 });
+    expect(p.offers[1]!.capCents).toBeUndefined();
+    expect(p.offers[2]!.capCents).toBeUndefined();
+  });
+  it("counts but does not list a crowd over the cap", () => {
+    const p = poolPreview(offers, {}, 10, 2);
+    expect(p.offers).toEqual([]);
+    expect(p.totalOffers).toBe(3);
+    expect(p.tickets).toBe(7);
   });
 });

@@ -16,7 +16,7 @@ import { computeMetrics } from "./metrics";
 import { parsePolicy } from "./policy";
 import { offerParitySummary } from "./pool";
 import { finishTimeline, simulateWindow } from "./temporal";
-import type { AutoBids, FillMetrics, Percentiles, PolicyAggregate, PolicyName, PolicyRun, RunOutput, Scenario, SeatPrefs, SimVenue } from "./types";
+import type { AutoBids, DemandModel, FillMetrics, Percentiles, PolicyAggregate, PolicyName, PolicyRun, RunOutput, Scenario, SeatPrefs, SimVenue } from "./types";
 import { activeRows, applyShowOverlay, SimInputError, tierOrder, toArchitecture, venueParitySummary } from "./venue";
 
 export type RunInput = {
@@ -28,6 +28,36 @@ export type RunInput = {
 };
 
 export const POLICIES: PolicyName[] = ["greedy", "clean-fit", "parity-tiebreak", "singles-reserve", "clean-fit+singles-reserve"];
+
+// One generated crowd for the room as it goes on sale — the same draw a
+// run's seed makes, so the crowd shown before a run is the crowd it seats.
+function drawPool(model: DemandModel, resolved: ReturnType<typeof applyShowOverlay>, availableSeats: number, seed: number): ReturnType<typeof generatePool> {
+  return generatePool(model, { tierOrder: tierOrder(resolved.venue), floorsCents: resolved.floorsCents, availableSeats, maxGroupSize: resolved.maxGroupSize }, seed);
+}
+
+// The crowd a run would start from (its first seed), without running the
+// engine: what the Simulation tab lists before anyone is seated. Best rank
+// first, the same order as offers.csv and the seat map's offer list.
+export function scenarioPool(input: RunInput): { offers: RankedOffer[]; autoBids: AutoBids; availableSeats: number } {
+  const { scenario, venue } = input;
+  const resolved = applyShowOverlay(venue, scenario.show);
+  const rows = activeRows(resolved.venue);
+  if (rows.length === 0) throw new SimInputError("no active rows after applying the show overlay");
+  const availableSeats = rows.reduce((s, r) => s + r.capacity - r.holds.length, 0);
+  let offers: RankedOffer[];
+  let autoBids: AutoBids;
+  if ("file" in scenario.pool) {
+    if (!input.poolOffers) throw new SimInputError("scenario.pool.file set but no offers were loaded");
+    offers = input.poolOffers;
+    autoBids = input.poolAutoBids ?? {};
+  } else {
+    const gen = drawPool(scenario.pool.generate, resolved, availableSeats, scenario.pool.generate.seed);
+    offers = gen.offers;
+    autoBids = gen.autoBids;
+  }
+  const ranked = [...offers].sort((a, b) => b.rankKey - a.rankKey || a.submittedAt.getTime() - b.submittedAt.getTime() || a.id.localeCompare(b.id));
+  return { offers: ranked, autoBids, availableSeats };
+}
 
 export function runScenario(input: RunInput): RunOutput {
   const { scenario, venue } = input;
@@ -75,16 +105,7 @@ export function runScenario(input: RunInput): RunOutput {
       seed = 0;
     } else {
       seed = scenario.pool.generate.seed + s;
-      const gen = generatePool(
-        scenario.pool.generate,
-        {
-          tierOrder: tierOrder(resolved.venue),
-          floorsCents: resolved.floorsCents,
-          availableSeats,
-          maxGroupSize: resolved.maxGroupSize,
-        },
-        seed,
-      );
+      const gen = drawPool(scenario.pool.generate, resolved, availableSeats, seed);
       offers = gen.offers;
       autoBids = gen.autoBids;
       seatPrefs = gen.seatPrefs;
