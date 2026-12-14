@@ -29,6 +29,7 @@
     "@stripe/react-stripe-js": "^6.4.0",
     "@stripe/stripe-js": "^9.7.0",
     "@t3-oss/env-nextjs": "^0.13.11",
+    "@vercel/blob": "^2.9.0",
     "drizzle-orm": "^0.45.2",
     "geist": "^1.7.2",
     "inngest": "^4.4.0",

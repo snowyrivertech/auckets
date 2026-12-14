@@ -144,6 +144,10 @@ export const env = createEnv({
     // Resend API key — optional so the email client stays dormant until
     // we have a verified domain. sendEmail() warns and no-ops without it.
     RESEND_API_KEY: z.string().min(1).startsWith("re_").optional(),
+    // Vercel Blob read-write token for artist/show photos (ADR-0022).
+    // Optional: without it the upload route answers 503 and pages keep
+    // their typographic fallback.
+    BLOB_READ_WRITE_TOKEN: z.string().min(1).startsWith("vercel_blob_rw_").optional(),
     RESEND_FROM_EMAIL: z.email().default("noreply@auckets.com"),
     // Ops notification targets.
     //   OPS_EMAIL — recipient for admin action emails (e.g. "ops@auckets.com").
@@ -213,6 +217,7 @@ export const env = createEnv({
     INNGEST_EVENT_KEY: process.env.INNGEST_EVENT_KEY,
     INNGEST_SIGNING_KEY: process.env.INNGEST_SIGNING_KEY,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
+    BLOB_READ_WRITE_TOKEN: process.env.BLOB_READ_WRITE_TOKEN,
     RESEND_FROM_EMAIL: process.env.RESEND_FROM_EMAIL,
     OPS_EMAIL: process.env.OPS_EMAIL,
     SLACK_OPS_WEBHOOK_URL: process.env.SLACK_OPS_WEBHOOK_URL,
