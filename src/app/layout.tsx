@@ -5,6 +5,7 @@ import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 
 import { SiteNav } from "@/components/nav/SiteNav";
 import { clerkAppearance } from "@/lib/clerk-appearance";
+import { clerkLocalization } from "@/lib/clerk-localization";
 import { env } from "@/lib/env";
 
 // Order matters: preflight first, then the design system + utilities.
@@ -83,6 +84,7 @@ export default function RootLayout({
       signInFallbackRedirectUrl="/dashboard"
       signUpFallbackRedirectUrl="/dashboard"
       appearance={clerkAppearance}
+      localization={clerkLocalization}
     >
       <html
         lang="en"
