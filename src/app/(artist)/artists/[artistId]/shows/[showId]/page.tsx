@@ -248,6 +248,7 @@ async function loadShowAdmin(
       showStartsAt: showRow.showStartsAt?.toISOString() ?? "",
       venueAddress: showRow.venue.address ?? "",
       venueName: showRow.venue.name,
+      imageUrl: showRow.imageUrl,
     } satisfies ShowPageDetailsInitial,
   };
 }

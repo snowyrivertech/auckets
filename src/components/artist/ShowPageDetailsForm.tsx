@@ -12,6 +12,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { PhotoField } from "@/components/artist/PhotoField";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -32,6 +33,8 @@ export type ShowPageDetailsInitial = {
   showStartsAt: string;
   venueAddress: string;
   venueName: string;
+  /** The show's own poster (not the artist fallback), or null. */
+  imageUrl: string | null;
 };
 
 // ISO → value for <input type="datetime-local"> in the browser's zone.
@@ -105,6 +108,16 @@ export function ShowPageDetailsForm({
         These details appear on the public show page and in link previews. Everything is
         optional; anything left blank is simply not shown.
       </p>
+
+      <div className="mb-6">
+        <PhotoField
+          target="show"
+          id={showId}
+          initialUrl={initial.imageUrl}
+          label="Poster or hero photo"
+          hint="JPEG, PNG or WebP, up to 4 MB. Wide images work best. Without one, the artist's photo is used. Saves as soon as you pick it."
+        />
+      </div>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Field label="Show starts (if different from doors)" htmlFor="sp-show-starts">

@@ -1,13 +1,14 @@
 // ArtistProfileForm — the artist's public bio, edited from the artist
 // dashboard (ADR-0022). Shown on every show page as "About {artist}".
-// PATCHes /api/artists/[artistId]/profile. The photo lands with the upload
-// slice.
+// The bio PATCHes /api/artists/[artistId]/profile; the photo uploads on its
+// own through PhotoField.
 
 "use client";
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { PhotoField } from "@/components/artist/PhotoField";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -18,10 +19,12 @@ export function ArtistProfileForm({
   artistId,
   artistName,
   initialBio,
+  initialImageUrl,
 }: {
   artistId: string;
   artistName: string;
   initialBio: string;
+  initialImageUrl: string | null;
 }) {
   const router = useRouter();
   const [bio, setBio] = useState(initialBio);
@@ -52,6 +55,16 @@ export function ArtistProfileForm({
   return (
     <Card style={{ padding: 24 }}>
       <Eyebrow className="mb-2">Public profile</Eyebrow>
+      <div className="mb-5">
+        <PhotoField
+          target="artist"
+          id={artistId}
+          initialUrl={initialImageUrl}
+          label="Artist photo"
+          hint="Used on any show without its own poster. JPEG, PNG or WebP, up to 4 MB."
+          shape="square"
+        />
+      </div>
       <Field
         label={`About ${artistName}`}
         hint={`Shown on every show page. ${bio.length}/${ARTIST_BIO_MAX}`}

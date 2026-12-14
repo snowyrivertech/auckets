@@ -8,6 +8,7 @@
 //
 // Server-rendered — no client JS needed for the header itself.
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -44,6 +45,24 @@ export function ShowHeader({ show, minToGetIn, backHref = "/dashboard" }: Props)
         <ArrowLeft size={14} strokeWidth={1.75} aria-hidden />
         Back to shows
       </Link>
+
+      {/* Poster / artist photo (ADR-0022). Without one, the typographic
+          header below stands on its own, as before. */}
+      {show.details.imageUrl && (
+        <div
+          className="relative mb-7 overflow-hidden rounded-xl"
+          style={{ aspectRatio: "16 / 7", background: "var(--paper-2)", border: "1px solid var(--border)" }}
+        >
+          <Image
+            src={show.details.imageUrl}
+            alt={`${show.artist} at ${show.venue}`}
+            fill
+            priority
+            sizes="(min-width: 900px) 900px, 100vw"
+            style={{ objectFit: "cover" }}
+          />
+        </div>
+      )}
 
       <div className="flex items-end justify-between gap-6">
         <div>

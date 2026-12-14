@@ -67,6 +67,7 @@ const PREVIEW_ELIGIBLE_STATUSES = new Set(["draft", "open", "paused"]);
 type LoadedView = {
   artistName: string;
   artistBio: string;
+  artistImageUrl: string | null;
   shows: ArtistShowSummaryView[];
   snapshot: ArtistSnapshotStatsView;
   confidence: ShowConfidenceView | null;
@@ -207,6 +208,7 @@ async function loadArtistDashboard(
   return {
     artistName: artist.name,
     artistBio: artist.bio ?? "",
+    artistImageUrl: artist.imageUrl,
     shows,
     snapshot: presentArtistSnapshotStats(snapshotStats, {
       totalFilled,
@@ -286,6 +288,7 @@ export default async function ArtistDashboardPage({ params }: Props) {
             artistId={parsed.data.artistId}
             artistName={data.artistName}
             initialBio={data.artistBio}
+            initialImageUrl={data.artistImageUrl}
           />
         </div>
 

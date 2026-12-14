@@ -2,6 +2,14 @@ import { withSentryConfig } from "@sentry/nextjs";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Artist/show photos are served from Vercel Blob (ADR-0022). Only that
+  // host is allowed through next/image, so the optimizer can't be used to
+  // proxy arbitrary images.
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+    ],
+  },
   async redirects() {
     return [
       // UI-3 copy pack: the fan offer-history page moved from /my-bids to
