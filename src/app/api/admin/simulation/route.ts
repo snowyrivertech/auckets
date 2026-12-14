@@ -14,6 +14,10 @@
 // on sale (holds, sections on sale), drawn by seat rank, plus the rules the
 // engine will fill it by. No engine run; nothing to bound.
 //
+// A `poolPreview` request is the crowd a run would start from (its first
+// seed) for the same venue, sections, holds and pool settings — listed best
+// rank first, before the engine runs. No engine run either.
+//
 // An `exportVenue` request returns a library venue's file, so the tab can
 // download it as JSON or CSV (or copy it to edit).
 
@@ -25,9 +29,10 @@ import { db } from "@/lib/db";
 import { checkWork } from "@/lib/sim/budget";
 import { GROUP_MIX_PRESETS } from "@/lib/sim/demand";
 import { libraryPool, libraryVenue } from "@/lib/sim/library";
+import { poolPreview, type PoolPreview } from "@/lib/sim/pool";
 import { POLICY_PATTERN } from "@/lib/sim/schema";
 import { renderFillReport, renderOffersCsv, renderSeatMap } from "@/lib/sim/report";
-import { runScenario } from "@/lib/sim/run";
+import { runScenario, scenarioPool } from "@/lib/sim/run";
 import { buildRoomView, buildSeatMapView, filterSeatMapView, roomRules, summariseSections, type RoomRules, type SeatMapView, type SectionMapView } from "@/lib/sim/seatmap";
 import { slimOutput } from "@/lib/sim/sweep";
 import type { RunOutput, Scenario, SimVenue } from "@/lib/sim/types";
@@ -110,6 +115,20 @@ const RoomSchema = z.object({
 
 export type RoomRequest = z.infer<typeof RoomSchema>;
 
+const PoolPreviewSchema = z.object({
+  poolPreview: z.literal(true),
+  venue: BodySchema.shape.venue,
+  activeSections: BodySchema.shape.activeSections,
+  holds: BodySchema.shape.holds,
+  maxGroupSize: BodySchema.shape.maxGroupSize,
+  pool: BodySchema.shape.pool,
+});
+export type PoolPreviewRequest = z.infer<typeof PoolPreviewSchema>;
+export type PoolPreviewResponse = { ok: true; pool: PoolPreview };
+
+// The same cap as the offer list after a run: one table row per offer.
+const MAX_PREVIEW_OFFERS = 6000;
+
 const ExportSchema = z.object({ exportVenue: z.string().regex(/^[a-z0-9][a-z0-9-]*$/) });
 export type ExportVenueResponse = { ok: true; venue: SimVenue };
 export type RoomResponse = {
@@ -146,7 +165,7 @@ type ErrorBody = { error: string; details?: unknown };
 // in this many characters.
 const MAX_DOWNLOAD_CHARS = 3_000_000;
 
-export async function POST(request: Request): Promise<NextResponse<SimulationResponse | SimulationDetailResponse | RoomResponse | ExportVenueResponse | ErrorBody>> {
+export async function POST(request: Request): Promise<NextResponse<SimulationResponse | SimulationDetailResponse | RoomResponse | PoolPreviewResponse | ExportVenueResponse | ErrorBody>> {
   const { userId } = await auth();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const access = await userCanSimulate(db, userId);
@@ -159,6 +178,7 @@ export async function POST(request: Request): Promise<NextResponse<SimulationRes
     return NextResponse.json({ error: "invalid body" }, { status: 400 });
   }
   if (typeof bodyJson === "object" && bodyJson !== null && "room" in bodyJson) return roomResponse(bodyJson);
+  if (typeof bodyJson === "object" && bodyJson !== null && "poolPreview" in bodyJson) return poolPreviewResponse(bodyJson);
   if (typeof bodyJson === "object" && bodyJson !== null && "exportVenue" in bodyJson) return exportResponse(bodyJson);
 
   const parsed = BodySchema.safeParse(bodyJson);
@@ -181,22 +201,7 @@ export async function POST(request: Request): Promise<NextResponse<SimulationRes
       ...(body.maxGroupSize !== undefined && { maxGroupSize: body.maxGroupSize }),
       ...(body.bleacher && { bleacher: body.bleacher }),
     },
-    pool:
-      body.pool.kind === "generate"
-        ? {
-            generate: {
-              seed: body.pool.seed,
-              oversubscription: body.pool.oversubscription,
-              groupSizeMix: body.pool.groupSizeMix as Scenario["pool"] extends { generate: infer G } ? (G extends { groupSizeMix: infer M } ? M : never) : never,
-              priceModel: body.pool.priceModel === "lognormal" ? { kind: "lognormal", ladderCents: body.pool.ladderCents ?? 2500 } : { kind: "ladder", ladderCents: body.pool.ladderCents ?? 2500, meanStepsAboveFloor: body.pool.meanStepsAboveFloor ?? 3 },
-              ...(body.pool.tierPreferenceMix && { tierPreferenceMix: body.pool.tierPreferenceMix }),
-              ...(body.pool.preferencesFollowPrice && { preferencesFollowPrice: true }),
-              ...(body.pool.autoBidSharePct !== undefined && body.pool.autoBidSharePct > 0 && { autoBid: { sharePct: body.pool.autoBidSharePct, capMultiplier: [1.2, 1.6] as [number, number] } }),
-              ...(body.pool.privateSharePct !== undefined && body.pool.privateSharePct > 0 && { privateOffers: { sharePct: body.pool.privateSharePct, thresholdMultiplier: [1.3, 2.0] as [number, number] } }),
-              ...(body.pool.seatPrefSharePct !== undefined && body.pool.seatPrefSharePct > 0 && { seatPrefs: { sharePct: body.pool.seatPrefSharePct } }),
-            },
-          }
-        : { file: `library:${body.pool.name}` },
+    pool: poolSource(body.pool),
     // A detail request needs one policy's first seed and nothing else.
     policies: body.detail ? [body.detail.policy] : body.policies,
     seeds: body.detail || body.pool.kind === "library" ? 1 : body.seeds,
@@ -321,6 +326,55 @@ function roomResponse(bodyJson: unknown): NextResponse<RoomResponse | ErrorBody>
   const rules = roomRules(resolved);
   const fits = JSON.stringify(full).length <= MAX_DOWNLOAD_CHARS;
   return NextResponse.json({ ok: true, ...(fits && { room: full }), sections, rules }, { status: 200 });
+}
+
+// The pool settings from the form → the scenario's pool source.
+function poolSource(p: SimulationRequest["pool"]): Scenario["pool"] {
+  return p.kind === "generate"
+    ? {
+        generate: {
+          seed: p.seed,
+          oversubscription: p.oversubscription,
+          groupSizeMix: p.groupSizeMix as Scenario["pool"] extends { generate: infer G } ? (G extends { groupSizeMix: infer M } ? M : never) : never,
+          priceModel: p.priceModel === "lognormal" ? { kind: "lognormal", ladderCents: p.ladderCents ?? 2500 } : { kind: "ladder", ladderCents: p.ladderCents ?? 2500, meanStepsAboveFloor: p.meanStepsAboveFloor ?? 3 },
+          ...(p.tierPreferenceMix && { tierPreferenceMix: p.tierPreferenceMix }),
+          ...(p.preferencesFollowPrice && { preferencesFollowPrice: true }),
+          ...(p.autoBidSharePct !== undefined && p.autoBidSharePct > 0 && { autoBid: { sharePct: p.autoBidSharePct, capMultiplier: [1.2, 1.6] as [number, number] } }),
+          ...(p.privateSharePct !== undefined && p.privateSharePct > 0 && { privateOffers: { sharePct: p.privateSharePct, thresholdMultiplier: [1.3, 2.0] as [number, number] } }),
+          ...(p.seatPrefSharePct !== undefined && p.seatPrefSharePct > 0 && { seatPrefs: { sharePct: p.seatPrefSharePct } }),
+        },
+      }
+    : { file: `library:${p.name}` };
+}
+
+function poolPreviewResponse(bodyJson: unknown): NextResponse<PoolPreviewResponse | ErrorBody> {
+  const parsed = PoolPreviewSchema.safeParse(bodyJson);
+  if (!parsed.success) return NextResponse.json({ error: "invalid body", details: parsed.error.issues }, { status: 400 });
+  const body = parsed.data;
+  const venue = resolveVenue(body.venue);
+  if (venue instanceof NextResponse) return venue;
+  let poolOffers: ReturnType<typeof libraryPool>;
+  if (body.pool.kind === "library") {
+    poolOffers = libraryPool(body.pool.name);
+    if (!poolOffers) return NextResponse.json({ error: `unknown pool "${body.pool.name}"` }, { status: 404 });
+  }
+  const scenario: Scenario = {
+    name: "pool-preview",
+    venue: venue.name,
+    show: {
+      ...(body.activeSections && { activeSections: body.activeSections }),
+      ...(body.holds && { holds: body.holds }),
+      ...(body.maxGroupSize !== undefined && { maxGroupSize: body.maxGroupSize }),
+    },
+    pool: poolSource(body.pool),
+  };
+  try {
+    const { offers, autoBids, availableSeats } = scenarioPool(poolOffers ? { scenario, venue, poolOffers: poolOffers.offers, poolAutoBids: poolOffers.autoBids } : { scenario, venue });
+    return NextResponse.json({ ok: true, pool: poolPreview(offers, autoBids, availableSeats, MAX_PREVIEW_OFFERS) }, { status: 200 });
+  } catch (e) {
+    if (e instanceof SimInputError) return NextResponse.json({ error: e.message }, { status: 422 });
+    throw e;
+  }
 }
 
 function exportResponse(bodyJson: unknown): NextResponse<ExportVenueResponse | ErrorBody> {

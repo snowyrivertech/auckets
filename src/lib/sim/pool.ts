@@ -249,3 +249,41 @@ export function offerParitySummary(offers: RankedOffer[], availableSeats: number
     priceMedianCents: median(prices),
   };
 }
+
+// The crowd before a run, as the Simulation tab lists it: every offer in
+// rank order with what it asked for. Nothing here says where it lands —
+// that's the run. A stadium's crowd is counted but not listed past `max`.
+export type PoolPreviewOffer = {
+  id: string;
+  offerRank: number; // 1 = the highest-ranked offer, same as offers.csv after a run
+  groupSize: number;
+  priceCents: number;
+  preference: string;
+  capCents?: number; // auto-bid: will rise to this to keep its place
+  privateCents?: number; // private offer: a hidden higher price
+};
+export type PoolPreview = {
+  totalOffers: number;
+  tickets: number;
+  seatsOnSale: number;
+  offers: PoolPreviewOffer[]; // empty when the crowd is over `max`
+};
+
+export function poolPreview(ranked: RankedOffer[], autoBids: AutoBids, seatsOnSale: number, max: number): PoolPreview {
+  const tickets = ranked.reduce((s, o) => s + o.groupSize, 0);
+  const offers: PoolPreviewOffer[] =
+    ranked.length > max
+      ? []
+      : ranked.map((o, i) => {
+          const bid = autoBids[o.id];
+          return {
+            id: o.id,
+            offerRank: i + 1,
+            groupSize: o.groupSize,
+            priceCents: o.pricePerTicketCents,
+            preference: describeTierPref(o.tierPreference),
+            ...(bid && bid.kind === "private" ? { privateCents: bid.capCents } : bid ? { capCents: bid.capCents } : {}),
+          };
+        });
+  return { totalOffers: ranked.length, tickets, seatsOnSale, offers };
+}

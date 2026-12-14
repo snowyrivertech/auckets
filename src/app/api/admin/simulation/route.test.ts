@@ -161,6 +161,38 @@ describe("POST /api/admin/simulation", () => {
     if (whole.room) expect(whole.room.rows.length).toBeGreaterThan(2000);
   });
 
+  it("lists the crowd a run would seat, before the run", async () => {
+    type Preview = { ok: boolean; pool: { totalOffers: number; tickets: number; seatsOnSale: number; offers: { id: string; offerRank: number; priceCents: number; preference: string; capCents?: number }[] } };
+    const req = { poolPreview: true, venue: good.venue, maxGroupSize: 10, pool: { ...good.pool, autoBidSharePct: 20 } };
+    const res = await post(req);
+    expect(res.status).toBe(200);
+    const { pool } = (await res.json()) as Preview;
+    expect(pool.offers.length).toBe(pool.totalOffers);
+    expect(pool.tickets / pool.seatsOnSale).toBeGreaterThanOrEqual(1.25);
+    expect(pool.offers.map((o) => o.offerRank)).toEqual(pool.offers.map((_, i) => i + 1));
+    expect(pool.offers.some((o) => o.capCents !== undefined)).toBe(true);
+    // The same offers, in the same rank order, as the run's first seed. (With
+    // auto-bids on, a run re-ranks the bidders after they raise — so compare
+    // a crowd without them.)
+    const plain = { ...req, pool: good.pool };
+    const listed = ((await (await post(plain)).json()) as Preview).pool;
+    const run = (await (await post({ ...good, maxGroupSize: 10, policies: ["greedy"], seeds: 1 })).json()) as { seatMaps: Record<string, { offers: { id: string; offerRank: number }[]; unseated: { id: string; offerRank: number }[] }> };
+    const map = run.seatMaps.greedy!;
+    const ranked = [...map.offers, ...map.unseated].sort((a, b) => a.offerRank - b.offerRank).map((o) => o.id);
+    expect(listed.offers.map((o) => o.id)).toEqual(ranked);
+  });
+
+  it("lists a library pool in its rank order; 404s an unknown pool, 400s a bad body", async () => {
+    const res = await post({ poolPreview: true, venue: "daikin-107-dual-aisle", pool: { kind: "library", name: "section-107-cope" } });
+    expect(res.status).toBe(200);
+    const { pool } = (await res.json()) as { pool: { totalOffers: number; seatsOnSale: number; offers: { id: string }[] } };
+    expect(pool.totalOffers).toBe(372);
+    expect(pool.seatsOnSale).toBe(789);
+    expect(pool.offers.length).toBe(372);
+    expect((await post({ poolPreview: true, venue: "daikin-107-dual-aisle", pool: { kind: "library", name: "nope" } })).status).toBe(404);
+    expect((await post({ poolPreview: true, venue: "copes-place", pool: { ...good.pool, groupSizeMix: { "1": 50 } } })).status).toBe(400);
+  });
+
   it("accepts the timeline and Bleacher options", async () => {
     const res = await post({ ...good, seeds: 1, bleacher: { sharePct: 10, priceCents: 2000 }, timeline: { windowDays: 2, previewEveryHours: 24, returnsSharePct: 10, refill: "keep-pool-live", upgrades: { requestSharePct: 20, acceptRatePct: 50, premiumPct: 25 } } });
     expect(res.status).toBe(200);

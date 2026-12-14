@@ -11,6 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SimulationMarkdown } from "@/components/admin/SimulationMarkdown";
 import { BaseMethodology, PolicyMethodology } from "@/components/admin/SimulationMethodology";
 import { SimulationRoi } from "@/components/admin/SimulationRoi";
+import { SimulationPoolList } from "@/components/admin/SimulationPoolList";
 import { SimulationRoomMap } from "@/components/admin/SimulationRoomMap";
 import { SimulationRoomRules } from "@/components/admin/SimulationRoomRules";
 import { CUSTOM_PREFIX, download, loadStoredVenues, SimulationVenues, storeVenues } from "@/components/admin/SimulationVenues";
@@ -22,6 +23,7 @@ import { TextInput } from "@/components/ui/TextInput";
 import { checkWork } from "@/lib/sim/budget";
 import { compareRuns, renderComparison } from "@/lib/sim/compare";
 import { usd } from "@/lib/sim/format";
+import type { PoolPreview } from "@/lib/sim/pool";
 import type { LibraryPoolSummary, LibraryVenueSummary } from "@/lib/sim/library";
 import { compareToBaseline } from "@/lib/sim/roi";
 import type { RoomRules, SeatMapView, SectionMapView } from "@/lib/sim/seatmap";
@@ -121,6 +123,8 @@ export function SimulationLab({ venues, pools, presets }: Props) {
   const [room, setRoom] = useState<Room | null>(null);
   const [roomLoading, setRoomLoading] = useState(false);
   const [roomError, setRoomError] = useState<string | null>(null);
+  const [crowd, setCrowd] = useState<{ key: string; pool: PoolPreview } | null>(null);
+  const [crowdError, setCrowdError] = useState<{ key: string; message: string } | null>(null);
 
   // Venues brought by this user: built or imported here, kept in this
   // browser, sent whole with each request. Selected as "custom:<name>".
@@ -184,12 +188,28 @@ export function SimulationLab({ venues, pools, presets }: Props) {
   });
   const allocations = work.allocations;
 
+  // The crowd as the form describes it — sent with a run, and on its own to
+  // list the offers before one.
+  const groupSizeMix = preset !== "custom" ? preset : Object.fromEntries(SIZES.filter((z) => Number(mix[z]) > 0).map((z) => [String(z), Number(mix[z])]));
+  const poolReq =
+    poolKind === "library"
+      ? { kind: "library", name: poolName }
+      : {
+          kind: "generate",
+          seed: Number(seed),
+          oversubscription: Number(oversub),
+          groupSizeMix,
+          autoBidSharePct: Number(autoBid),
+          privateSharePct: Number(privateShare),
+          seatPrefSharePct: Number(seatPrefShare),
+          preferencesFollowPrice: prefsFollowPrice,
+        };
+
   async function run(): Promise<void> {
     if (running) return;
     setRunning(true);
     setError(null);
     try {
-      const groupSizeMix = preset !== "custom" ? preset : Object.fromEntries(SIZES.filter((z) => Number(mix[z]) > 0).map((z) => [String(z), Number(mix[z])]));
       const body = {
         venue: venueRef,
         ...(activeSections.length > 0 && { activeSections }),
@@ -197,19 +217,7 @@ export function SimulationLab({ venues, pools, presets }: Props) {
         ...(policies.includes("first-come") && { firstComeArrival }),
         ...(policies.includes("first-come") && Object.values(facePrices).some((v) => Number(v) > 0) && { facePricesCents: Object.fromEntries(Object.entries(facePrices).filter(([, v]) => Number(v) > 0).map(([t, v]) => [t, Math.round(Number(v) * 100)])) }),
         maxGroupSize: Number(maxGroup),
-        pool:
-          poolKind === "library"
-            ? { kind: "library", name: poolName }
-            : {
-                kind: "generate",
-                seed: Number(seed),
-                oversubscription: Number(oversub),
-                groupSizeMix,
-                autoBidSharePct: Number(autoBid),
-                privateSharePct: Number(privateShare),
-                seatPrefSharePct: Number(seatPrefShare),
-                preferencesFollowPrice: prefsFollowPrice,
-              },
+        pool: poolReq,
         policies,
         seeds: Number(seeds),
         autoBidRaiseRule: raiseRule === "fixed" ? { kind: "fixed", cents: 500 } : { kind: "percent", pct: 5 },
@@ -305,6 +313,36 @@ export function SimulationLab({ venues, pools, presets }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resultView, roomKey, roomStale]);
 
+  // The crowd the next run would seat, listed with the room. Fetched a beat
+  // after the form settles so typing an oversubscription doesn't send one
+  // request a keystroke. A run's first seed draws this same crowd.
+  const crowdBody = { poolPreview: true as const, venue: venueRef, ...(activeSections.length > 0 && { activeSections }), ...(holdTier && Number(holdSeats) > 0 && { holds: [{ source: "artist" as const, tier: holdTier, seats: Number(holdSeats) }] }), maxGroupSize: Number(maxGroup), pool: poolReq };
+  const crowdKey = JSON.stringify({ ...crowdBody, venue });
+  const crowdReady = poolKind === "library" || (mixOk && Number(oversub) > 0);
+  useEffect(() => {
+    if (resultView !== "room" || !crowdReady || crowd?.key === crowdKey || crowdError?.key === crowdKey) return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      void (async () => {
+        try {
+          const res = await fetch("/api/admin/simulation", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(crowdBody) });
+          const json = (await res.json().catch(() => ({}))) as Partial<{ ok: true; pool: PoolPreview; error: string }>;
+          if (cancelled) return;
+          if (!res.ok || !json.pool) setCrowdError({ key: crowdKey, message: json.error ?? `Could not draw the crowd (HTTP ${res.status})` });
+          else setCrowd({ key: crowdKey, pool: json.pool });
+        } catch (e) {
+          if (!cancelled) setCrowdError({ key: crowdKey, message: e instanceof Error ? e.message : "Network error" });
+        }
+      })();
+    }, 400);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+    // crowdKey stands in for crowdBody.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resultView, crowdKey, crowdReady]);
+
   async function loadRoomArea(area: string): Promise<SeatMapView> {
     const res = await fetch("/api/admin/simulation", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...roomBody, area }) });
     const json = (await res.json().catch(() => ({}))) as Partial<{ ok: true; room: SeatMapView; error: string }>;
@@ -315,7 +353,7 @@ export function SimulationLab({ venues, pools, presets }: Props) {
   const roomCard = (
     <div>
       <div className="mb-3 font-sans text-[13px]" style={{ color: "var(--fg-muted)" }}>
-        <strong style={{ color: "var(--fg)" }}>{venueInfo?.displayName.split(" —")[0] ?? venue}</strong> before anyone is seated, with the sections and holds set on the left. This is the room the engine starts from: every row carries the venue&apos;s rank, and the rules below say how it fills.
+        <strong style={{ color: "var(--fg)" }}>{venueInfo?.displayName.split(" —")[0] ?? venue}</strong> before anyone is seated, with the sections and holds set on the left. This is the room the engine starts from: every row carries the venue&apos;s rank, the offers below are the crowd your next run seats, and the rules say how it fills.
       </div>
       {roomError ? (
         <p className="font-sans text-[13px]" style={{ color: "#8a1f1f" }}>
@@ -328,6 +366,24 @@ export function SimulationLab({ venues, pools, presets }: Props) {
       ) : (
         <>
           <SimulationRoomMap key={room.key} sections={room.sections} view={room.view} loadArea={loadRoomArea} />
+          <div className="mt-6 border-t pt-4" style={{ borderColor: "var(--border)" }}>
+            <Eyebrow className="mb-3">The offers</Eyebrow>
+            {!crowdReady ? (
+              <p className="font-sans text-[13px]" style={{ color: "var(--fg-muted)" }}>
+                Fix the crowd on the left (the group-size mix must sum to 100) to see its offers.
+              </p>
+            ) : crowdError?.key === crowdKey ? (
+              <p className="font-sans text-[13px]" style={{ color: "#8a1f1f" }}>
+                {crowdError.message}
+              </p>
+            ) : crowd?.key === crowdKey ? (
+              <SimulationPoolList pool={crowd.pool} />
+            ) : (
+              <p className="font-sans text-[13px]" style={{ color: "var(--fg-muted)" }}>
+                Drawing the crowd…
+              </p>
+            )}
+          </div>
           <div className="mt-6 border-t pt-4" style={{ borderColor: "var(--border)" }}>
             <Eyebrow className="mb-3">How this room fills</Eyebrow>
             <SimulationRoomRules rules={room.rules} />
@@ -784,7 +840,7 @@ export function SimulationLab({ venues, pools, presets }: Props) {
             </p>
             <div className="mt-4">
               <Button size="sm" variant="secondary" onClick={() => setResultView("room")}>
-                Or look at the room first
+                Or look at the room and the offers first
               </Button>
             </div>
           </Card>
