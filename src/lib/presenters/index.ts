@@ -151,3 +151,5 @@ export {
 } from "./live-preview";
 
 export { buildTierBands, type TierBand } from "./room-heat";
+
+export { presentEventDetails, type EventDetailsView } from "./event-details";

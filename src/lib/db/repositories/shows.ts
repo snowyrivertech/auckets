@@ -554,3 +554,32 @@ export async function markShowAllocating(
     .returning({ id: shows.id });
   return rows.length > 0;
 }
+
+// Public presentation fields a manager can edit at any time (ADR-0022):
+// "about this show", age restriction, show start time, and the poster image.
+// Only keys present in `patch` are written; null clears a field. Returns the
+// updated row, or null when the show doesn't exist.
+export type ShowDetailsUpdate = {
+  description?: string | null | undefined;
+  ageRestriction?: string | null | undefined;
+  showStartsAt?: Date | null | undefined;
+  imageUrl?: string | null | undefined;
+};
+
+export async function updateShowDetails(
+  db: Db,
+  showId: string,
+  patch: ShowDetailsUpdate,
+): Promise<Show | null> {
+  const set: ShowDetailsUpdate = {};
+  if (patch.description !== undefined) set.description = patch.description;
+  if (patch.ageRestriction !== undefined) set.ageRestriction = patch.ageRestriction;
+  if (patch.showStartsAt !== undefined) set.showStartsAt = patch.showStartsAt;
+  if (patch.imageUrl !== undefined) set.imageUrl = patch.imageUrl;
+  if (Object.keys(set).length === 0) {
+    const rows = await db.select().from(shows).where(eq(shows.id, showId)).limit(1);
+    return rows[0] ?? null;
+  }
+  const rows = await db.update(shows).set(set).where(eq(shows.id, showId)).returning();
+  return rows[0] ?? null;
+}

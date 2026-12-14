@@ -27,6 +27,8 @@ function fakeJoinedShowRow(): {
     name: "Citizen Cope",
     slug: "citizen-cope",
     stripeConnectId: null,
+    imageUrl: null,
+    bio: null,
     createdAt: new Date("2026-05-01T00:00:00Z"),
   };
   const venue = {
@@ -36,6 +38,7 @@ function fakeJoinedShowRow(): {
     geoLat: null,
     geoLon: null,
     geoRadiusM: 500,
+    address: null,
     createdAt: new Date("2026-05-01T00:00:00Z"),
   };
   const architecture = {
@@ -63,6 +66,10 @@ function fakeJoinedShowRow(): {
     bleacherPriceCents: null,
     showHolds: [],
     emailCustomization: null,
+    showStartsAt: null,
+    imageUrl: null,
+    description: null,
+    ageRestriction: null,
     createdAt: new Date("2026-05-01T00:00:00Z"),
     artist,
     venue,

@@ -11,6 +11,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
+import { EventFacts } from "@/components/show/EventFacts";
 import { Badge } from "@/components/ui/Badge";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { type MinToGetInView, type ShowDetailView } from "@/lib/presenters";
@@ -67,6 +68,7 @@ export function ShowHeader({ show, minToGetIn, backHref = "/dashboard" }: Props)
           >
             {show.dateLong}
           </div>
+          <EventFacts details={show.details} />
         </div>
 
         <div className="flex flex-col items-end gap-2">

@@ -267,3 +267,28 @@ export async function onboardArtist(
     throw err;
   }
 }
+
+// Public profile fields (ADR-0022): bio and photo. Only keys present in
+// `patch` are written; null clears. Returns the updated row, or null if the
+// artist doesn't exist.
+export type ArtistProfileUpdate = {
+  bio?: string | null | undefined;
+  imageUrl?: string | null | undefined;
+};
+
+export async function updateArtistProfile(
+  db: Db,
+  artistId: string,
+  patch: ArtistProfileUpdate,
+): Promise<Artist | null> {
+  const set: ArtistProfileUpdate = {};
+  if (patch.bio !== undefined) set.bio = patch.bio;
+  if (patch.imageUrl !== undefined) set.imageUrl = patch.imageUrl;
+  if (Object.keys(set).length === 0) return getArtistById(db, artistId);
+  const rows = await db
+    .update(artists)
+    .set(set)
+    .where(eq(artists.id, artistId))
+    .returning();
+  return rows[0] ?? null;
+}

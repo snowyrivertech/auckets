@@ -9,6 +9,7 @@
 // it (e.g. an ArtistShow detail page). For now the duplication is
 // contained and easy to read.
 
+import { ArtistProfileForm } from "@/components/artist/ArtistProfileForm";
 import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -65,6 +66,7 @@ const PREVIEW_ELIGIBLE_STATUSES = new Set(["draft", "open", "paused"]);
 
 type LoadedView = {
   artistName: string;
+  artistBio: string;
   shows: ArtistShowSummaryView[];
   snapshot: ArtistSnapshotStatsView;
   confidence: ShowConfidenceView | null;
@@ -204,6 +206,7 @@ async function loadArtistDashboard(
 
   return {
     artistName: artist.name,
+    artistBio: artist.bio ?? "",
     shows,
     snapshot: presentArtistSnapshotStats(snapshotStats, {
       totalFilled,
@@ -276,6 +279,14 @@ export default async function ArtistDashboardPage({ params }: Props) {
 
         <div className="mb-6">
           <SnapshotStats stats={data.snapshot} showCount={showCount} />
+        </div>
+
+        <div className="mb-6">
+          <ArtistProfileForm
+            artistId={parsed.data.artistId}
+            artistName={data.artistName}
+            initialBio={data.artistBio}
+          />
         </div>
 
         {showCount === 0 ? (

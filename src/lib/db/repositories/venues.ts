@@ -137,3 +137,18 @@ export async function getVenueArchitecturesByIds(
   }
   return out;
 }
+
+// Sets (or clears, with null) a venue's street address (ADR-0022). Shared by
+// every show at the venue. Returns the updated row, or null if not found.
+export async function updateVenueAddress(
+  db: Db,
+  venueId: string,
+  address: string | null,
+): Promise<Venue | null> {
+  const rows = await db
+    .update(venues)
+    .set({ address })
+    .where(eq(venues.id, venueId))
+    .returning();
+  return rows[0] ?? null;
+}

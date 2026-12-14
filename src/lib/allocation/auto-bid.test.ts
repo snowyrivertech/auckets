@@ -56,6 +56,10 @@ function makeShow(activeRowIds: string[]): Show {
     bleacherPriceCents: null,
     showHolds: [],
     emailCustomization: null,
+    showStartsAt: null,
+    imageUrl: null,
+    description: null,
+    ageRestriction: null,
     createdAt: new Date("2026-05-01T00:00:00Z"),
   };
 }

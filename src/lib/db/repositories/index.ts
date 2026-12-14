@@ -13,10 +13,12 @@ export {
   listArtistMembershipsForUser,
   listArtistsManageableByUser,
   onboardArtist,
+  updateArtistProfile,
   userCanManageArtist,
   type CreateArtistResult,
   type ManageableArtist,
   type OnboardArtistResult,
+  type ArtistProfileUpdate,
   type OnboardMember,
 } from "./artists";
 
@@ -125,10 +127,12 @@ export {
   markShowAllocating,
   pauseShow,
   resumeShow,
+  updateShowDetails,
   type AnnounceShowResult,
   type BindingClaimResult,
   type NewShowInput,
   type ShowSummary,
+  type ShowDetailsUpdate,
   type ShowTransitionResult,
   type ShowWithRelations,
   type VenueArchitecture as ShowVenueArchitecture,
@@ -142,6 +146,7 @@ export {
   getVenueById,
   listVenueArchitectures,
   listVenues,
+  updateVenueAddress,
   type NewVenueInput,
   type VenueArchitecture,
 } from "./venues";

@@ -17,6 +17,7 @@ import { CardFailureRecovery } from "@/components/show/CardFailureRecovery";
 import { DisplacementAlerts } from "@/components/show/DisplacementAlerts";
 import { LivePreviewComposer } from "@/components/show/LivePreviewComposer";
 import { PublicShowPanel } from "@/components/show/PublicShowPanel";
+import { ShowAbout } from "@/components/show/ShowAbout";
 import { ShowHeader } from "@/components/show/ShowHeader";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
@@ -237,6 +238,9 @@ export default async function ShowPage({ params }: Props) {
           <div className="auk-reveal" style={{ animationDelay: "110ms" }}>
             <PublicShowPanel show={pub.show} tiers={pub.tiers} />
           </div>
+          <div className="auk-reveal mt-8" style={{ animationDelay: "165ms" }}>
+            <ShowAbout details={pub.show.details} />
+          </div>
         </div>
       </main>
     );
@@ -281,6 +285,10 @@ export default async function ShowPage({ params }: Props) {
             capacity={data.capacity}
             initialProjection={data.initialProjection}
           />
+        </div>
+
+        <div className="auk-reveal mt-8" style={{ animationDelay: "165ms" }}>
+          <ShowAbout details={data.show.details} />
         </div>
       </div>
     </main>
