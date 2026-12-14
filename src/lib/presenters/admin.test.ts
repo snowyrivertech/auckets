@@ -26,6 +26,8 @@ function makeShow(overrides: Partial<ShowSummary> = {}): ShowSummary {
     artistName: "Citizen Cope",
     venueName: "Lincoln Theatre",
     venueCity: "Washington, DC",
+    showImageUrl: null,
+    artistImageUrl: null,
     ...overrides,
   };
 }

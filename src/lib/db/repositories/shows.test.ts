@@ -139,6 +139,8 @@ describe("listOpenShows", () => {
       artistName: "Citizen Cope",
       venueName: "Cope's place",
       venueCity: "Brooklyn, NY",
+      showImageUrl: null,
+      artistImageUrl: null,
     };
 
     const db = makeMockDb([summary]);
@@ -178,6 +180,8 @@ describe("listAllShows", () => {
       artistName: "Citizen Cope",
       venueName: "Cope's place",
       venueCity: "Brooklyn, NY",
+      showImageUrl: null,
+      artistImageUrl: null,
     };
     const complete: ShowSummary = {
       ...draft,

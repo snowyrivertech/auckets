@@ -191,6 +191,8 @@ async function loadShowAdmin(
     artistName: showRow.artist.name,
     venueName: showRow.venue.name,
     venueCity: showRow.venue.city,
+    showImageUrl: showRow.imageUrl,
+    artistImageUrl: showRow.artist.imageUrl,
   };
 
   const now = new Date();
