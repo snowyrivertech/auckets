@@ -535,6 +535,39 @@ grows into a real shipped catalog. But this is Cope's call; the questions below 
 
 ---
 
+## ADR-0022 — Event details on the show page, and photos in Vercel Blob
+
+**Status:** Accepted
+**Date:** 2026-12-14
+
+**Context:** The show page gave fans a date, a venue name and a price dial, and nothing else. Every ticketing site a fan knows also shows a photo of the artist, doors and show times, an age limit, an address with directions, and a few lines about the night and the artist. Cope asked for show imagery in June (NEW-15). NEW-15 left the storage provider to a build-time ADR.
+
+**Decision:**
+- New nullable columns, all optional and all display-only:
+  - `artists`: `image_url`, `bio`
+  - `shows`: `image_url`, `description`, `age_restriction` (`all_ages` | `18_plus` | `21_plus`, validated in Zod like `status`), `show_starts_at`
+  - `venues`: `address`
+  Nothing about offers, seating, binding, tickets or reminders reads them. `doors_at` stays the time everything keys off.
+- Artist members and admins edit them at any show status: a "Show page" tab on ShowAdmin (`PATCH /api/shows/[id]/details`) and a bio card on the artist dashboard (`PATCH /api/artists/[id]/profile`). The address lives on the venue, so editing it changes every show there.
+- Photos are uploaded to **Vercel Blob** and the public Blob URL is stored in `image_url`. Only our upload route writes that column; no user-pasted links. The show page uses the show's image, falls back to the artist's, then to the typographic hero.
+
+**Reasoning:**
+- Optional columns mean every existing show renders exactly as before until someone fills them in. The migration only adds nullable columns, so applying it ahead of the deploy is safe: today's code never reads them.
+- Vercel Blob needs no database policy. A public Supabase Storage bucket would need storage RLS policies, and our rule is that any new policy needs its own ADR. Blob also lives on the platform we already deploy to; the only setup is one token in the Vercel env.
+- Storing only URLs our route produced means the page never loads an image from a host we don't control.
+
+**Alternatives considered:**
+- *Supabase Storage.* Rejected for now: a public bucket needs policies (see above), and serving images through our own route to avoid them adds latency and code for no gain.
+- *Paste an image link.* Rejected: links rot, and it lets anyone point our page at any host.
+- *A separate `show_details` table.* Rejected: these are 1:1 attributes of a show, and a join on every show read buys nothing.
+
+**Consequences:**
+- Migration `0008_event_details_and_images` must be applied (Supabase MCP) before code that reads the columns is deployed, as with every migration.
+- The upload slice adds `BLOB_READ_WRITE_TOKEN` to `src/lib/env.ts` and the Vercel env.
+- Link previews and the lineup can use the photo when there is one.
+
+---
+
 ## How to add a new ADR
 
 1. Pick the next sequential number.

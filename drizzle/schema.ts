@@ -61,6 +61,11 @@ export const artists = pgTable("artists", {
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
   stripeConnectId: text("stripe_connect_id"),
+  // Public presentation (ADR-0022). Both optional: a show page falls back to
+  // typography when there's no photo. image_url is a Vercel Blob URL written
+  // by the upload route — never a user-pasted link.
+  imageUrl: text("image_url"),
+  bio: text("bio"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -98,6 +103,9 @@ export const venues = pgTable("venues", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),
   city: text("city"),
+  // Street address shown on the show page with a "Get directions" link
+  // (ADR-0022). Free text — one line, e.g. "120 Example St, Brooklyn, NY".
+  address: text("address"),
   // Venue centroid for QR geo-gate (ADR-0015). NUMERIC(9,6) gives ~11cm
   // precision, more than enough for "within 500m of the door."
   geoLat: numeric("geo_lat", { precision: 9, scale: 6 }),
@@ -153,6 +161,9 @@ export const shows = pgTable(
       // losing it would mean we can't replay the allocation.
       .references(() => venueArchitectures.id, { onDelete: "restrict" }),
     doorsAt: timestamp("doors_at", { withTimezone: true }).notNull(),
+    // When the performance starts, if different from doors. Display only —
+    // binding, ticket issuance and reminders all key off doors_at.
+    showStartsAt: timestamp("show_starts_at", { withTimezone: true }),
     offerWindowOpensAt: timestamp("offer_window_opens_at", { withTimezone: true }).notNull(),
     bindingAllocationAt: timestamp("binding_allocation_at", { withTimezone: true }).notNull(),
     pausedAt: timestamp("paused_at", { withTimezone: true }),
@@ -180,6 +191,15 @@ export const shows = pgTable(
     // migration churn; do not start writing to it — use `holds`.
     showHolds: jsonb("show_holds").notNull().default(sql`'[]'::jsonb`),
     emailCustomization: jsonb("email_customization"),
+    // Public presentation (ADR-0022), all optional:
+    //   image_url — show poster / hero photo (Vercel Blob URL); falls back
+    //     to the artist's image_url, then to typography.
+    //   description — short "about this show" blurb.
+    //   age_restriction — all_ages | 18_plus | 21_plus (validated in Zod,
+    //     same text-enum convention as status). NULL = not stated.
+    imageUrl: text("image_url"),
+    description: text("description"),
+    ageRestriction: text("age_restriction"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [

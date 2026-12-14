@@ -17,6 +17,7 @@
 //   - Money helpers come from src/lib/money.ts; format helpers from
 //     ./format.ts. Don't inline either.
 
+import { presentEventDetails, type EventDetailsView } from "./event-details";
 import type {
   SeatAssignment,
   ShowSummary,
@@ -94,6 +95,8 @@ export type ShowDetailView = {
     version: number;
     rows: VenueRow[];
   };
+  // Practical facts + "about" copy for the page body (ADR-0022).
+  details: EventDetailsView;
   // Show.jsx renders the offer composer pre-populated when the fan
   // already has an offer on this show; same exactOptionalPropertyTypes
   // convention as ShowSummaryView.
@@ -336,6 +339,7 @@ export function presentShowDetail(
       version: show.venueArchitecture.version,
       rows: show.venueArchitecture.rows,
     },
+    details: presentEventDetails(show, tz),
   };
   if (userOffer) {
     // Detail path already has the architecture loaded — look up the

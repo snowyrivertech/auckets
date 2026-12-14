@@ -141,7 +141,7 @@ rendered (`/shows` index, fan show detail, the ticket stub, the artist page).
 - **Storage:** Supabase Storage (we're already on Supabase) — a public-read bucket, server-side authenticated writes via the service role key. The provider choice (Supabase Storage vs. Vercel Blob vs. S3) gets a short ADR when the slice is greenlit.
 - **Who uploads:** artist self-serve (on ShowCreate + an artist-profile editor) and admin always. No image moderation for MVP (trusted artists).
 **Open for Cope/Julia:** is the per-show poster override needed for the first show, or is an artist photo enough to start? Any aspect-ratio / brand constraints?
-**Status:** Open. Contained build; the only real decision is storage provider (deferred to a build-time ADR).
+**Status:** DECIDED 2026-12-14 (Josh): Vercel Blob, plus artist bio, show description, age limit, show time and venue address. See [ADR-0022](DECISIONS.md#adr-0022--event-details-on-the-show-page-and-photos-in-vercel-blob). Text fields ship first; the photo upload is its own slice.
 
 ### NEW-16 — Fan-facing venue seat map ("load venue seating")
 **Source:** Cope, 2026-06-04 ("you should be able to load venue seating … ticket manifest").

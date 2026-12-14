@@ -35,6 +35,18 @@ const show: ShowDetailView = {
   bleacherEnabled: false,
   bleacherCapacity: 0,
   bleacherPriceCents: null,
+  details: {
+    doorsTime: "7:30pm",
+    showTime: null,
+    ageLabel: null,
+    venueName: "Cope's place",
+    venueAddress: null,
+    directionsUrl: null,
+    description: null,
+    artistName: "Citizen Cope",
+    artistBio: null,
+    imageUrl: null,
+  },
   venueArchitecture: {
     id: "33333333-3333-3333-3333-333333333333",
     version: 1,

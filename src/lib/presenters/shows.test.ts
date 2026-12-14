@@ -126,12 +126,18 @@ function makeShowWithRelations(
     bleacherPriceCents: null,
     showHolds: [],
     emailCustomization: null,
+    showStartsAt: null,
+    imageUrl: null,
+    description: null,
+    ageRestriction: null,
     createdAt: new Date("2026-05-01T00:00:00Z"),
     artist: {
       id: summary.artistId,
       name: "Citizen Cope",
       slug: "citizen-cope",
       stripeConnectId: null,
+      imageUrl: null,
+      bio: null,
       createdAt: new Date("2026-05-01T00:00:00Z"),
     },
     venue: {
@@ -141,6 +147,7 @@ function makeShowWithRelations(
       geoLat: null,
       geoLon: null,
       geoRadiusM: 500,
+      address: null,
       createdAt: new Date("2026-05-01T00:00:00Z"),
     },
     venueArchitecture: {
@@ -375,6 +382,18 @@ describe("presentShowDetail", () => {
         id: show.venueArchitecture.id,
         version: 1,
         rows: show.venueArchitecture.rows,
+      },
+      details: {
+        doorsTime: "9:00pm",
+        showTime: null,
+        ageLabel: null,
+        venueName: "Cope's place",
+        venueAddress: null,
+        directionsUrl: null,
+        description: null,
+        artistName: "Citizen Cope",
+        artistBio: null,
+        imageUrl: null,
       },
     });
   });

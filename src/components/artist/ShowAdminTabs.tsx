@@ -33,6 +33,10 @@ import { DistributionCard } from "@/components/artist/DistributionCard";
 import { HoldsCard } from "@/components/artist/HoldsCard";
 import { ProvisionalPlacementCard } from "@/components/artist/ProvisionalPlacementCard";
 import { RecentActivityCard } from "@/components/artist/RecentActivityCard";
+import {
+  ShowPageDetailsForm,
+  type ShowPageDetailsInitial,
+} from "@/components/artist/ShowPageDetailsForm";
 import { TierBreakdownCard } from "@/components/artist/TierBreakdownCard";
 import { Card } from "@/components/ui/Card";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -46,13 +50,14 @@ import type {
   TierBreakdownView,
 } from "@/lib/presenters";
 
-type TabId = "overview" | "distribution" | "allocation" | "holds" | "fans";
+type TabId = "overview" | "distribution" | "allocation" | "holds" | "page" | "fans";
 
 const TABS: ReadonlyArray<{ id: TabId; label: string }> = [
   { id: "overview", label: "Overview" },
   { id: "distribution", label: "Offer distribution" },
   { id: "allocation", label: "Provisional placement" },
   { id: "holds", label: "Holds & manifest" },
+  { id: "page", label: "Show page" },
   { id: "fans", label: "Fans · data" },
 ];
 
@@ -69,6 +74,7 @@ type Props = {
   placementIsLiveProjection: boolean;
   holds: HoldsView;
   activeHoldRows: AddHoldRow[];
+  pageDetails: ShowPageDetailsInitial;
 };
 
 export function ShowAdminTabs({
@@ -81,6 +87,7 @@ export function ShowAdminTabs({
   placementIsLiveProjection,
   holds,
   activeHoldRows,
+  pageDetails,
 }: Props) {
   const [active, setActive] = useState<TabId>("overview");
 
@@ -177,6 +184,16 @@ export function ShowAdminTabs({
             showId={showId}
             activeRows={activeHoldRows}
           />
+        </div>
+      )}
+
+      {active === "page" && (
+        <div
+          id="showadmin-panel-page"
+          role="tabpanel"
+          aria-labelledby="showadmin-tab-page"
+        >
+          <ShowPageDetailsForm showId={showId} initial={pageDetails} />
         </div>
       )}
 

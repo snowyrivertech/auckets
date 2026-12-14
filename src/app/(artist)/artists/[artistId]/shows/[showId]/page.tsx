@@ -12,6 +12,8 @@
 //   - Preview-allocation button (admin-flow slice)
 //   - Request action dialog (artist-request endpoint, per ADR-0013)
 
+import type { ShowPageDetailsInitial } from "@/components/artist/ShowPageDetailsForm";
+import { isAgeRestriction } from "@/lib/validators/event-details";
 import { auth } from "@clerk/nextjs/server";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
@@ -91,6 +93,7 @@ type LoadedView = {
   // projection (no saved run), false when they reflect persisted
   // seat_assignments (a real ops preview/binding run).
   placementIsLiveProjection: boolean;
+  pageDetails: ShowPageDetailsInitial;
 };
 
 async function loadShowAdmin(
@@ -238,6 +241,14 @@ async function loadShowAdmin(
     activeHoldRows,
     requests: requestRows.map((r) => presentArtistRequestStatus(r, now, DEFAULT_TZ)),
     placementIsLiveProjection,
+    // Initial values for the "Show page" tab's form (ADR-0022).
+    pageDetails: {
+      description: showRow.description ?? "",
+      ageRestriction: isAgeRestriction(showRow.ageRestriction) ? showRow.ageRestriction : "",
+      showStartsAt: showRow.showStartsAt?.toISOString() ?? "",
+      venueAddress: showRow.venue.address ?? "",
+      venueName: showRow.venue.name,
+    } satisfies ShowPageDetailsInitial,
   };
 }
 
@@ -299,6 +310,7 @@ export default async function ArtistShowAdminPage({ params }: Props) {
           placementIsLiveProjection={data.placementIsLiveProjection}
           holds={data.holds}
           activeHoldRows={data.activeHoldRows}
+          pageDetails={data.pageDetails}
         />
       </div>
     </main>
