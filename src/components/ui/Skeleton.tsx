@@ -49,3 +49,45 @@ export function SkeletonPageHeader() {
     </div>
   );
 }
+
+// A row of stat tiles (artist and admin dashboards).
+export function SkeletonStatStrip({ count = 4 }: { count?: number }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {Array.from({ length: count }, (_, i) => (
+        <div
+          key={i}
+          className="flex flex-col gap-2 rounded-xl border p-4"
+          style={{ background: "var(--page)", borderColor: "var(--border)" }}
+        >
+          <Skeleton style={{ height: 11, width: 80 }} />
+          <Skeleton style={{ height: 26, width: 64 }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// The whole-page placeholder for the work-side dashboards (artist home,
+// admin home and their sub-pages): page header, a stat strip, then a list
+// of rows. One shape for all of them, sized to their shared 1100px column,
+// so the screen never sits blank while the data loads.
+export function SkeletonDashboardPage({ maxWidth = 1100 }: { maxWidth?: number }) {
+  return (
+    <main
+      className="min-h-[calc(100vh-57px)]"
+      style={{ background: "var(--paper)" }}
+      aria-busy
+    >
+      <div className="mx-auto flex flex-col gap-8 px-4 py-10 md:px-8" style={{ maxWidth }}>
+        <SkeletonPageHeader />
+        <SkeletonStatStrip />
+        <div className="flex flex-col gap-3">
+          <SkeletonShowRow />
+          <SkeletonShowRow />
+          <SkeletonShowRow />
+        </div>
+      </div>
+    </main>
+  );
+}
