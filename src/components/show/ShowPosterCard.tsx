@@ -66,8 +66,10 @@ export function ShowPosterCard({ show, imageUrl }: Props) {
 
       <div className="flex flex-1 flex-col gap-1 p-5">
         <div className="flex items-start justify-between gap-3">
+          {/* The typographic poster already leads with the artist; only
+              repeat the name here when the top is a photo. */}
           <div className="font-sans text-[13px] font-medium uppercase" style={{ letterSpacing: "0.06em", color: "var(--fg-muted)" }}>
-            {show.artist}
+            {imageUrl ? show.artist : ""}
           </div>
           <Badge tone={isOpen ? "open" : "upcoming"} pulse={isOpen}>
             {show.statusLabel}
