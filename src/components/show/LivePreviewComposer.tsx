@@ -164,7 +164,16 @@ function LivePreviewComposerForm({
   const elements = useElements();
 
   const tierFloors = show.tierFloorsCents;
-  const bounds = dialBounds(tierFloors);
+  // Offers only go up (the API refuses a lower price or smaller group), so
+  // once a fan has an offer the dial and the group stepper start from it.
+  const baseBounds = dialBounds(tierFloors);
+  const bounds = existingOffer
+    ? {
+        ...baseBounds,
+        minDollars: Math.max(baseBounds.minDollars, Math.ceil(existingOffer.priceCents / 100)),
+        maxDollars: Math.max(baseBounds.maxDollars, Math.ceil(existingOffer.priceCents / 100) + 10),
+      }
+    : baseBounds;
 
   const [size, setSize] = useState(existingOffer?.size ?? 2);
   const [price, setPrice] = useState(defaultPrice(existingOffer, bounds.floorCents));
@@ -510,7 +519,7 @@ function LivePreviewComposerForm({
         </button>
 
         <Field label="How many of you?" hint="Up to 10 per fan. We seat your group together.">
-          <Stepper value={size} onChange={setSize} min={1} max={show.maxGroupSize ?? 10} />
+          <Stepper value={size} onChange={setSize} min={existingOffer?.size ?? 1} max={show.maxGroupSize ?? 10} />
         </Field>
 
         <Field label="Where would you like to be?">
