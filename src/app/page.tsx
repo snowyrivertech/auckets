@@ -235,17 +235,17 @@ const HOW_IT_WORKS_STEPS = [
   {
     n: "01",
     t: "Submit an offer",
-    d: "Pick your group size and what you're willing to pay per ticket. One offer per fan per show. Editable up to 24 hours before allocation.",
+    d: "Pick your group size and what you're willing to pay per ticket. One offer per fan per show. You can change it until 24 hours before seats lock.",
   },
   {
     n: "02",
     t: "See where you'd land",
-    d: "A non-binding preview shows your seats based on every other offer currently in the room. It updates as offers come in.",
+    d: "A live preview shows the seats you'd get against every other offer in the room right now. It updates as offers come in, and nothing is final yet.",
   },
   {
     n: "03",
-    t: "Allocation runs once",
-    d: "At an announced checkpoint, the GAE walks the venue from best row to worst, places ranked groups together, and we charge your card.",
+    t: "Seats lock once",
+    d: "On a date announced up front, everyone is seated at once: the best offers get the best rows, every group sits together, and only then is your card charged.",
   },
 ] as const;
 
@@ -262,7 +262,7 @@ function HowItWorks() {
       <div className="mx-auto px-5 py-16 md:px-8" style={{ maxWidth: 1080 }}>
         <Eyebrow className="mb-3">How it works</Eyebrow>
         <h2 className="mb-10" style={{ maxWidth: 600 }}>
-          One offer. One ranked allocation. One announced checkpoint.
+          One offer. One fair seating. One date you know in advance.
         </h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {HOW_IT_WORKS_STEPS.map((step) => (
@@ -347,7 +347,7 @@ function ComparisonBand() {
           }}
         >
           <Eyebrow className="mb-2.5">This instead</Eyebrow>
-          <h3 className="mb-3.5">A single ranked allocation.</h3>
+          <h3 className="mb-3.5">One fair seating, all at once.</h3>
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
             {THIS_INSTEAD.map((t) => (
               <li

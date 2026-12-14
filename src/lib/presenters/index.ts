@@ -7,6 +7,7 @@
 
 export {
   DEFAULT_TZ,
+  BINDING_COUNTDOWN_PREFIX,
   formatBindingCountdown,
   formatClock,
   formatCountdown,

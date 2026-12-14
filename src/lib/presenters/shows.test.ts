@@ -184,7 +184,7 @@ describe("presentShowSummary", () => {
       dateShort: "Jun 13",
       status: "open",
       statusLabel: "Offers open",
-      closes: "15d until binding",
+      closes: "Seats lock in 15d",
     });
   });
 
@@ -211,14 +211,14 @@ describe("presentShowSummary", () => {
     expect(view.closes).toBe("23d");
   });
 
-  it("uses 'until binding' suffix when the window is open and binding is hours away", () => {
+  it("uses the 'Seats lock in' label when the window is open and binding is hours away", () => {
     // Now: 23h before binding allocation.
     const summary = makeSummary();
     const now = new Date(
       summary.bindingAllocationAt.getTime() - 23 * 3_600_000,
     );
     const view = presentShowSummary(summary, now);
-    expect(view.closes).toBe("23h until binding");
+    expect(view.closes).toBe("Seats lock in 23h");
   });
 
   it("blanks 'closes' for post-binding statuses (closed/allocated/etc) — those need per-user data in slice 4", () => {
