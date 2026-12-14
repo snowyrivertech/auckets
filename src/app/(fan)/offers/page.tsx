@@ -15,6 +15,7 @@ import Link from "next/link";
 import { OfferHistoryCard } from "@/components/offers/OfferHistoryCard";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { db } from "@/lib/db";
+import { signInUrl } from "@/lib/sign-in-redirect";
 import {
   listBidsForUser,
   listOfferRevisionsByOfferIds,
@@ -51,7 +52,8 @@ async function loadBids(userId: string): Promise<LoadedBid[]> {
 
 export default async function OffersPage() {
   const { userId } = await auth();
-  if (!userId) redirect("/sign-in");
+  // Back to this page after sign-in, not the dashboard.
+  if (!userId) redirect(signInUrl("/offers"));
 
   const loaded = await loadBids(userId);
   const bids = loaded.map((l) => l.bid);

@@ -14,6 +14,7 @@ import { z } from "zod";
 
 import { TicketViewer } from "@/components/ticket/TicketViewer";
 import { db } from "@/lib/db";
+import { signInUrl } from "@/lib/sign-in-redirect";
 import {
   getOfferByShowAndUser,
   getSeatAssignmentByOfferId,
@@ -33,7 +34,8 @@ export default async function TicketPage({
   params: { showId: string };
 }) {
   const { userId } = await auth();
-  if (!userId) redirect("/sign-in");
+  // Back to this page after sign-in, not the dashboard.
+  if (!userId) redirect(signInUrl(`/tickets/${encodeURIComponent(params.showId)}`));
 
   const parsed = ParamsSchema.safeParse(params);
   if (!parsed.success) notFound();
