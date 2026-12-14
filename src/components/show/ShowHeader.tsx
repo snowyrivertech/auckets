@@ -64,8 +64,10 @@ export function ShowHeader({ show, minToGetIn, backHref = "/dashboard" }: Props)
         </div>
       )}
 
-      <div className="flex items-end justify-between gap-6">
-        <div>
+      {/* Side by side from sm up; on a phone the status column drops under
+          the title (left-aligned) so neither gets squeezed. */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <div className="min-w-0">
           <Eyebrow className="mb-2.5">
             {show.artist}
             {show.city ? ` · ${show.city}` : ""}
@@ -73,7 +75,7 @@ export function ShowHeader({ show, minToGetIn, backHref = "/dashboard" }: Props)
           <h1
             className="font-display"
             style={{
-              fontSize: 56,
+              fontSize: "clamp(2.5rem, 10vw, 3.5rem)",
               lineHeight: 1,
               letterSpacing: "-0.035em",
               fontVariationSettings: '"opsz" 72',
@@ -90,7 +92,7 @@ export function ShowHeader({ show, minToGetIn, backHref = "/dashboard" }: Props)
           <EventFacts details={show.details} />
         </div>
 
-        <div className="flex flex-col items-end gap-2">
+        <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
           <Badge tone={tone} pulse={tone === "open"}>
             {show.statusLabel}
           </Badge>
@@ -99,7 +101,7 @@ export function ShowHeader({ show, minToGetIn, backHref = "/dashboard" }: Props)
               before/after the window there's no live "what it takes" number
               to show. (QA 2026-05-29.) */}
           {show.status === "open" && minToGetIn && (
-            <div className="flex flex-col items-end">
+            <div className="flex flex-col items-start sm:items-end">
               <span
                 className="font-sans text-[10px] uppercase tracking-[0.1em]"
                 style={{ color: "var(--fg-muted)" }}

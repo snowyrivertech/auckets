@@ -112,16 +112,19 @@ function Hero({ heroShow }: { heroShow: ShowSummaryView | null }) {
             Greenwood Allocation Engine ranks every offer in the room and
             places groups intelligently, keeping you together.
           </p>
-          <div className="flex items-center gap-3">
+          {/* Wraps rather than squeezing: on a phone the two buttons don't
+              fit side by side, so the lineup link drops below instead of
+              "Create an account" breaking onto two lines. */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
             <SignUpButton mode="modal">
-              <MarqueeButton iconAfter={<ArrowRight size={18} strokeWidth={1.75} aria-hidden />}>
+              <MarqueeButton className="whitespace-nowrap" iconAfter={<ArrowRight size={18} strokeWidth={1.75} aria-hidden />}>
                 Create an account
               </MarqueeButton>
             </SignUpButton>
             {/* The public lineup (/shows) — anyone can browse without an
                 account; making an offer still prompts sign-in one click in. */}
             <Link href="/shows">
-              <Button variant="ghost">See the lineup →</Button>
+              <Button variant="ghost" className="whitespace-nowrap">See the lineup →</Button>
             </Link>
           </div>
         </div>
