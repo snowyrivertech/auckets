@@ -84,6 +84,7 @@ fan-facing venue seat map, ticket manifest, merch drops); merch is captured as
 **Affects:** OfferComposer, `POST /api/offers` (or a new DELETE), offer status model, Stripe auth release.
 **Working assumption:** None. Today the composer only submits/revises and the rule is "revise upward, never downward" — there is no exit. This may be an intentional commitment device.
 **Status (2026-05-28, Julia):** **Defer the real decision to Cope.** Interim: keep no-withdrawal, but make the behavior explicit to the fan in the composer copy so it isn't a silent dead-end. If Cope later allows withdrawal it must release the held PaymentIntent auth and define the cutoff (presumably the binding checkpoint).
+**Update (2026-12-14, Josh):** "Revise upward, never downward" is now enforced in `POST /api/offers` (a lower price per ticket or a smaller group gets a 409, before any Stripe call), and the composer starts its dial and group stepper at the current offer. The draft Terms say offers can't be lowered or withdrawn. No-withdrawal is still the interim position; if Cope allows withdrawal (or shrinking a group when a friend drops out), relax `src/lib/offers/revision.ts` and update the Terms.
 
 ### NEW-10 — Preview allocation: ops-only or artist self-serve?
 **Source:** 2026-05-28 persona audit ([PERSONAS.md](PERSONAS.md) artist #2).

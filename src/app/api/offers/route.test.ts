@@ -109,6 +109,8 @@ function existingOffer(overrides: Record<string, unknown> = {}) {
     userId: USER_ID,
     stripePaymentIntentId: "pi_A",
     revisedAt: null,
+    groupSize: 2,
+    pricePerTicketCents: 5_000,
     ...overrides,
   };
 }
@@ -255,5 +257,35 @@ describe("POST /api/offers — Idempotency-Key namespacing", () => {
     expect(createOfferPaymentIntent.mock.calls[0]?.[1]).not.toHaveProperty(
       "idempotencyKey",
     );
+  });
+});
+
+describe("POST /api/offers — revise upward only", () => {
+  it("refuses a lower price with 409 and never touches Stripe", async () => {
+    getOfferByShowAndUser.mockResolvedValue(existingOffer({ pricePerTicketCents: 6_000 }));
+    const res = await POST(req(validBody));
+    expect(res.status).toBe(409);
+    const json = (await res.json()) as { error: string; details: { code: string } };
+    expect(json.details.code).toBe("price_lowered");
+    expect(json.error).toContain("$60.00");
+    expect(createOfferPaymentIntent).not.toHaveBeenCalled();
+    expect(cancelOfferPaymentIntent).not.toHaveBeenCalled();
+    expect(upsertOfferForUser).not.toHaveBeenCalled();
+  });
+
+  it("refuses a smaller group with 409", async () => {
+    getOfferByShowAndUser.mockResolvedValue(existingOffer({ groupSize: 4 }));
+    const res = await POST(req(validBody));
+    expect(res.status).toBe(409);
+    expect(((await res.json()) as { details: { code: string } }).details.code).toBe("group_shrunk");
+    expect(createOfferPaymentIntent).not.toHaveBeenCalled();
+  });
+
+  it("allows a raise", async () => {
+    getOfferByShowAndUser.mockResolvedValue(existingOffer({ pricePerTicketCents: 4_000 }));
+    createOfferPaymentIntent.mockResolvedValue({ ok: true, paymentIntentId: "pi_B", status: "requires_capture" });
+    const res = await POST(req(validBody));
+    expect(res.status).not.toBe(409);
+    expect(createOfferPaymentIntent).toHaveBeenCalled();
   });
 });

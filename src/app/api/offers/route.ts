@@ -33,7 +33,6 @@
 //   - Saved-card reuse on revision (skip re-collection). The Customer
 //     association here is the prerequisite; the client + route change
 //     to reuse the attached PaymentMethod is a follow-up.
-//   - "Revise upward only" rule. Separate slice.
 //   - Webhook handler for payment_intent.payment_failed (the 2% card-
 //     failure case). Separate slice.
 
@@ -52,6 +51,7 @@ import {
 import { env } from "@/lib/env";
 import { logger } from "@/lib/logger";
 import { notifyOfferReceived } from "@/lib/notifications/fan";
+import { checkOfferRevision } from "@/lib/offers/revision";
 import { stripe } from "@/lib/stripe/client";
 import { ensureStripeCustomer } from "@/lib/stripe/customers";
 import {
@@ -243,11 +243,25 @@ export async function POST(
     );
   }
 
+  // Revise upward only (Q12; promised in the Terms): a revision can't
+  // lower the price per ticket or shrink the group. Checked before any
+  // Stripe call, so a refused revision leaves the existing hold alone.
+  // Applies on both paths.
+  const existing = await getOfferByShowAndUser(db, body.showId, userId);
+  if (existing) {
+    const revision = checkOfferRevision(existing, body);
+    if (!revision.ok) {
+      return NextResponse.json(
+        { error: revision.message, details: { code: revision.code } },
+        { status: 409 },
+      );
+    }
+  }
+
   // Real path: ensure Customer → create PaymentIntent → (on revision)
   // cancel the prior auth → upsert. Handles both first submission and
   // revision (slice 20).
   if (realPathAvailable && stripe && body.stripePaymentMethodId) {
-    const existing = await getOfferByShowAndUser(db, body.showId, userId);
 
     // Ensure the fan has a Stripe Customer; persist a newly-created ID
     // onto their users row so the next offer reuses it.
