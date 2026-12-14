@@ -5,7 +5,9 @@
    them in alongside Tailwind. */
 @import "./design-system.css";
 
-@tailwind base;
+/* `@tailwind base` (preflight) lives in tailwind-base.css, imported before
+   this file in layout.tsx, so the design system's element rules (h1–h4,
+   links, body) override the reset instead of being wiped by it. */
 @tailwind components;
 @tailwind utilities;
 

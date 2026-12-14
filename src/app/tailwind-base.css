@@ -1,0 +1,13 @@
+/* Tailwind's base reset (preflight), loaded on its own so it lands BEFORE
+   the design system. layout.tsx imports this file first, then globals.css.
+
+   Why it's split out: preflight resets h1–h6 to `font-size: inherit;
+   font-weight: inherit`. When it shared globals.css it came *after* the
+   design system's `h2, .h2 { … }` rules (same specificity, later wins), so
+   every heading without a utility class rendered as 15px body text — e.g.
+   the landing page's "How it works" headline. CSS needs @import first in a
+   file, so the design system can't simply move below `@tailwind base`;
+   a separate file imported earlier gives the order we want:
+
+     preflight → design system → Tailwind components → utilities */
+@tailwind base;
