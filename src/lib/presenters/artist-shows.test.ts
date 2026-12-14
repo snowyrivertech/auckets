@@ -144,7 +144,7 @@ describe("presentArtistShowSummary", () => {
     expect(view.dateLong).toBe("Sat · Jun 13 · 9pm");
     expect(view.dateShort).toBe("Jun 13");
     expect(view.statusLabel).toBe("Offers open");
-    expect(view.closes).toBe("15d until binding");
+    expect(view.closes).toBe("Seats lock in 15d");
   });
 
   it("does not attach yourOffer (artist rows are aggregates, not personal offers)", () => {

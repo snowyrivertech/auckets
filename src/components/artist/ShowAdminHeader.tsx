@@ -9,7 +9,7 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
-import { type ArtistShowSummaryView } from "@/lib/presenters";
+import { BINDING_COUNTDOWN_PREFIX, type ArtistShowSummaryView } from "@/lib/presenters";
 
 import { Badge, type BadgeTone } from "@/components/ui/Badge";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -112,12 +112,12 @@ export function ShowAdminHeader({
               className="font-sans text-sm"
               style={{ color: "var(--paper)" }}
             >
-              Binding allocation runs in{" "}
+              Seats lock in{" "}
               <strong
                 className="font-mono"
                 style={{ fontWeight: 600 }}
               >
-                {show.closes.replace(" until binding", "")}
+                {show.closes.replace(BINDING_COUNTDOWN_PREFIX, "")}
               </strong>
             </span>
           )}

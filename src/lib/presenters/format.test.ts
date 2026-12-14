@@ -118,19 +118,19 @@ describe("formatCountdown", () => {
 describe("formatBindingCountdown", () => {
   const now = new Date("2026-05-25T12:00:00Z");
 
-  it("appends 'until binding' to the bare countdown (matches ArtistDashboard '23h until binding')", () => {
+  it("prefixes the bare countdown with 'Seats lock in'", () => {
     const target = new Date(now.getTime() + 23 * 3_600_000);
-    expect(formatBindingCountdown(target, now)).toBe("23h until binding");
+    expect(formatBindingCountdown(target, now)).toBe("Seats lock in 23h");
   });
 
-  it("works for day-scale countdowns (matches '12d until binding')", () => {
+  it("works for day-scale countdowns: 'Seats lock in 12d'", () => {
     const target = new Date(now.getTime() + 12 * 86_400_000);
-    expect(formatBindingCountdown(target, now)).toBe("12d until binding");
+    expect(formatBindingCountdown(target, now)).toBe("Seats lock in 12d");
   });
 
-  it("collapses to 'binding now' when target is past — the GAE should already be running", () => {
+  it("collapses to 'Seats locking now' when target is past — the GAE should already be running", () => {
     const past = new Date(now.getTime() - 60_000);
-    expect(formatBindingCountdown(past, now)).toBe("binding now");
+    expect(formatBindingCountdown(past, now)).toBe("Seats locking now");
   });
 });
 

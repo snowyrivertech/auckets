@@ -28,7 +28,7 @@ const show: ShowDetailView = {
   dateLong: "Sunday, January 10, 2027",
   status: "open",
   statusLabel: "Offers open",
-  bindingCountdown: "28d until binding",
+  bindingCountdown: "Seats lock in 28d",
   tierFloorsCents: { premium: 6000, mid: 4000 },
   maxGroupSize: 10,
   activeRowIds: ["row_a", "row_b"],

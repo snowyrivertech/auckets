@@ -138,7 +138,7 @@ function statusLabelFor(
 
 // "closes" picks the most informative countdown for the current state:
 //   - pre-window: bare countdown to window open ("23d")
-//   - window open, pre-binding: countdown to binding ("12d until binding")
+//   - window open, pre-binding: countdown to binding ("Seats lock in 12d")
 //   - otherwise: blank string. Post-binding states (closed/allocated/...)
 //     show a ticket-or-doors countdown driven by per-user data in slice 4.
 function closesFor(

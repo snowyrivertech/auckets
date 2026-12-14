@@ -125,12 +125,16 @@ export function isToday(date: Date, now: Date, tz: string): boolean {
 }
 
 /**
- * "23h until binding" / "12d until binding" — the closes-row label on the
+ * "Seats lock in 23h" / "Seats lock in 12d" — the closes-row label on the
  * Dashboard + ArtistDashboard when the offer window is open and binding is
- * the next milestone.
+ * the next milestone. Plain words on purpose: "binding" is our internal
+ * name for the run that sets seats; fans (and most artists) read it as
+ * legalese. Matches the Show page header's "Seats lock in …".
  */
+export const BINDING_COUNTDOWN_PREFIX = "Seats lock in ";
+
 export function formatBindingCountdown(target: Date, now: Date): string {
   const bare = formatCountdown(target, now);
-  if (bare === "now") return "binding now";
-  return `${bare} until binding`;
+  if (bare === "now") return "Seats locking now";
+  return `${BINDING_COUNTDOWN_PREFIX}${bare}`;
 }
