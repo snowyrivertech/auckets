@@ -162,7 +162,7 @@ Beta = real fans, real money, real attendance. The money path is done; the chain
 
 ### 🔵 Post-beta — don't block on these
 
-11. **Resale flow** — refund seller at original, route uplift to artist (ADR-0014). Miracle Tickets (gift) builds on this.
+11. **Resale flow** — refund seller at original, route uplift to artist (ADR-0014). Miracle Tickets (gift) builds on this. **When it ships, update the legal pages:** the Terms ("Your tickets") and Payments & refunds ("Passing on tickets") currently say tickets can't be resold or transferred at all; the original-price-cap promise was taken out of the draft (2026-12-14) until resale actually exists. Add it back in `src/lib/legal/terms.ts` and `refunds.ts`.
 12. **VenueBuilder** — edit venue architecture (rows, capacity, parity, lean, tier). Needed before any *new* venue (Austin). The inline generator now also does typeable sizes, GA→single total-capacity, and per-tier **unit types** (Rows/Tables/Boxes/GA/Custom) + Duplicate — but two follow-ups remain:
     - **Atomic seating units (tables / boxes) in the GAE.** Unit types are **labels only** today — the GAE fills every unit seat-by-seat like a row, so a group of 4 at an 8-top leaves 4 seats for strangers and a group of 6 can split across a table boundary. True atomic behavior (one group per unit, no co-seating, over-capacity groups bump not split) is **blocked on a product decision** — see [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) NEW-14 (protect empty seats vs. co-seat to fill). Touches `launchpad.ts` + `placement.ts`; needs new property tests ([GAE_SPEC.md](GAE_SPEC.md)).
     - **Bulk paste-and-parse tiers** from a spreadsheet (name, count, size, floor). Per-tier Duplicate shipped; bulk paste needs a column-format decision + parse-error handling.
