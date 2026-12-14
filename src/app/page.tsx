@@ -70,7 +70,6 @@ export default async function HomePage() {
       <ComparisonBand />
       <ForArtists />
       <Faq />
-      <Footer />
     </main>
   );
 }
@@ -573,37 +572,5 @@ function Faq() {
         </div>
       </div>
     </section>
-  );
-}
-
-// =========================================================================
-// Footer — design Landing.jsx lines 194-205
-// =========================================================================
-
-function Footer() {
-  const year = new Date().getFullYear();
-  return (
-    <footer
-      style={{
-        background: "var(--ink-900)",
-        color: "var(--ink-300)",
-        borderTop: "1px solid var(--ink-700)",
-      }}
-    >
-      <div
-        className="mx-auto flex flex-wrap items-center justify-between gap-4 px-5 py-10 md:px-8"
-        style={{ maxWidth: 1080 }}
-      >
-        <span
-          className="wordmark"
-          style={{ fontSize: 16, color: "var(--paper)" }}
-        >
-          AUCKETS
-        </span>
-        <span className="font-sans" style={{ fontSize: 12 }}>
-          Not an auction. © {year} · auckets.com
-        </span>
-      </div>
-    </footer>
   );
 }

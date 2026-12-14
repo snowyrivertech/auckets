@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 
+import { SiteFooter } from "@/components/nav/SiteFooter";
 import { SiteNav } from "@/components/nav/SiteNav";
 import { clerkAppearance } from "@/lib/clerk-appearance";
 import { clerkLocalization } from "@/lib/clerk-localization";
@@ -93,6 +94,7 @@ export default function RootLayout({
         <body className="antialiased">
           <SiteNav />
           {children}
+          <SiteFooter />
         </body>
       </html>
     </ClerkProvider>

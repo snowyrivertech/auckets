@@ -17,6 +17,7 @@
    <header> are direct children of <body>, so :has() can reach back to the
    preceding header. Scoped entirely to that page — no other route renders
    data-gate-screen. See src/app/unlock/page.tsx. */
-body:has(> main[data-gate-screen]) > header {
+body:has(> main[data-gate-screen]) > header,
+body:has(> main[data-gate-screen]) > footer {
   display: none;
 }
