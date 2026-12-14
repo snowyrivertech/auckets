@@ -14,9 +14,8 @@
 // where the style is applied verbatim. Hex literals mirror
 // src/app/design-system.css — keep them in sync if the palette moves.
 //
-// NOTE: the "Sign in to My Application" headline text comes from the
-// Clerk dashboard's application name, not from code. Renaming it to
-// AUCKETS is an ops task in the Clerk dashboard.
+// The headline text ("Sign in to AUCKETS") is set in clerk-localization.ts,
+// so it no longer depends on the Clerk dashboard's application name.
 
 import type { ClerkProvider } from "@clerk/nextjs";
 import type { ComponentProps } from "react";
@@ -26,6 +25,13 @@ type ClerkAppearance = NonNullable<
 >;
 
 export const clerkAppearance: ClerkAppearance = {
+  // The ticket-stub brand mark (src/app/icon.svg, served at /icon.svg) at
+  // the top of the card, in place of Clerk's blank header.
+  layout: {
+    logoImageUrl: "/icon.svg",
+    logoLinkUrl: "/",
+    logoPlacement: "inside",
+  },
   variables: {
     // Palette (design-system.css)
     colorPrimary: "#1F4A2E", // --greenwood-600
@@ -47,6 +53,10 @@ export const clerkAppearance: ClerkAppearance = {
     borderRadius: "12px",
   },
   elements: {
+    // The design system underlines every <a>; the logo link opts out.
+    logoBox: {
+      "& a": { borderBottom: "none" },
+    },
     card: {
       backgroundColor: "var(--bg-elevated)",
       boxShadow: "var(--shadow-md)",
