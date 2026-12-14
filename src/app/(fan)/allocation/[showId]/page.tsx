@@ -20,6 +20,7 @@ import {
   type RoomMapData,
 } from "@/components/allocation/AllocationResult";
 import { db } from "@/lib/db";
+import { signInUrl } from "@/lib/sign-in-redirect";
 import {
   getMarginalPlacedPriceForShow,
   getOfferByShowAndUser,
@@ -51,7 +52,8 @@ export default async function AllocationPage({
   params: { showId: string };
 }) {
   const { userId } = await auth();
-  if (!userId) redirect("/sign-in");
+  // Back to this page after sign-in, not the dashboard.
+  if (!userId) redirect(signInUrl(`/allocation/${encodeURIComponent(params.showId)}`));
 
   const parsed = ParamsSchema.safeParse(params);
   if (!parsed.success) notFound();

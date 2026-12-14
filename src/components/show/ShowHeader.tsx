@@ -21,9 +21,12 @@ type Props = {
   // (QA 2026-05-29). Optional so other callers of ShowHeader don't have to
   // compute it; the block is hidden unless the window is open.
   minToGetIn?: MinToGetInView | undefined;
+  // Where "Back to shows" goes: the dashboard for signed-in fans (default),
+  // the public lineup for signed-out visitors.
+  backHref?: string;
 };
 
-export function ShowHeader({ show, minToGetIn }: Props) {
+export function ShowHeader({ show, minToGetIn, backHref = "/dashboard" }: Props) {
   // Status badge on the show page uses the show's own status, not an
   // offer-derived tone. The composer is where the fan's offer takes
   // shape; the badge here is "what state is the show in" — which is
@@ -33,7 +36,7 @@ export function ShowHeader({ show, minToGetIn }: Props) {
   return (
     <header className="mb-9">
       <Link
-        href="/dashboard"
+        href={backHref}
         className="mb-6 inline-flex items-center gap-1.5 border-0 font-sans text-[13px]"
         style={{ color: "var(--fg-muted)" }}
       >

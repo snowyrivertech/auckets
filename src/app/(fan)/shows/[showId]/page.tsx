@@ -9,12 +9,14 @@
 // their existing offer, if any), and the show detail.
 
 import { auth, currentUser } from "@clerk/nextjs/server";
-import { notFound, redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { z } from "zod";
 
 import { CardFailureRecovery } from "@/components/show/CardFailureRecovery";
 import { DisplacementAlerts } from "@/components/show/DisplacementAlerts";
 import { LivePreviewComposer } from "@/components/show/LivePreviewComposer";
+import { PublicShowPanel } from "@/components/show/PublicShowPanel";
 import { ShowHeader } from "@/components/show/ShowHeader";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
@@ -30,6 +32,7 @@ import {
 } from "@/lib/db/repositories";
 import {
   DEFAULT_TZ,
+  buildTierBands,
   computeShowCapacity,
   presentCardFailureRecovery,
   presentDisplacementEvents,
@@ -43,6 +46,7 @@ import {
   type LiveProjectionView,
   type MinToGetInView,
   type ShowDetailView,
+  type TierBand,
 } from "@/lib/presenters";
 import { uuidParam } from "@/lib/validators/uuid";
 
@@ -175,13 +179,69 @@ async function loadShowDetail(
 
 type Props = { params: { showId: string } };
 
+// Shared show links get a real title ("Citizen Cope at Cope's place") instead
+// of the site tagline. Same visibility rule as the public page: drafts and
+// unknown ids fall back to the default title, revealing nothing.
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const parsed = ParamsSchema.safeParse(params);
+  if (!parsed.success) return {};
+  const show = await getShowById(db, parsed.data.showId);
+  if (!show || show.status === "draft") return {};
+  const view = presentShowDetail(show, new Date(), DEFAULT_TZ);
+  const title = `${view.artist} at ${view.venue}`;
+  const description = [view.city, view.dateLong].filter(Boolean).join(" · ");
+  return {
+    title,
+    description: `${description}. Name your price — the best offers get the best seats, and groups sit together.`,
+    openGraph: { title, description },
+  };
+}
+
+// Signed-out view: the show itself, poster-level only (see PublicShowPanel).
+// Drafts 404 for anonymous visitors exactly as an unknown id would, so an
+// unannounced show's existence isn't revealed. Base sections are built from
+// an EMPTY assignment list — capacity per tier, never fill.
+async function loadPublicShow(
+  showId: string,
+): Promise<{ show: ShowDetailView; tiers: TierBand[] } | null> {
+  const show = await getShowById(db, showId);
+  if (!show || show.status === "draft") return null;
+  const view = presentShowDetail(show, new Date(), DEFAULT_TZ, null, null, null);
+  const sections = presentFanVenuePreview(
+    show.venueArchitecture,
+    show.activeRowIds as string[],
+    [],
+    null,
+  ).sections;
+  return { show: view, tiers: buildTierBands(sections, view.tierFloorsCents) };
+}
+
 export default async function ShowPage({ params }: Props) {
   const { userId } = await auth();
-  if (!userId) redirect("/sign-in");
-  await currentUser();
 
   const parsed = ParamsSchema.safeParse(params);
   if (!parsed.success) notFound();
+
+  if (!userId) {
+    const pub = await loadPublicShow(parsed.data.showId);
+    if (!pub) notFound();
+    return (
+      <main
+        className="min-h-[calc(100vh-57px)]"
+        style={{ background: "var(--paper)" }}
+      >
+        <div className="mx-auto px-4 pb-16 pt-8 md:px-8" style={{ maxWidth: 900 }}>
+          <div className="auk-reveal">
+            <ShowHeader show={pub.show} backHref="/shows" />
+          </div>
+          <div className="auk-reveal" style={{ animationDelay: "110ms" }}>
+            <PublicShowPanel show={pub.show} tiers={pub.tiers} />
+          </div>
+        </div>
+      </main>
+    );
+  }
+  await currentUser();
 
   const data = await loadShowDetail(parsed.data.showId, userId);
   if (!data) notFound();
