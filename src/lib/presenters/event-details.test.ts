@@ -46,6 +46,17 @@ describe("presentEventDetails", () => {
     );
   });
 
+  it("doesn't repeat the city when the address already includes it", () => {
+    const v = presentEventDetails(
+      { ...base, venue: { ...base.venue, address: "120 Example St, Brooklyn, NY 11211" } },
+      TZ,
+    );
+    expect(v.directionsUrl).toBe(
+      "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent("Cope's place, 120 Example St, Brooklyn, NY 11211"),
+    );
+  });
+
   it("ignores an unknown age value rather than showing it raw", () => {
     expect(presentEventDetails({ ...base, ageRestriction: "16_plus" }, TZ).ageLabel).toBeNull();
   });

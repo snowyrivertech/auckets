@@ -38,9 +38,12 @@ type Input = {
 export function presentEventDetails(show: Input, tz: string): EventDetailsView {
   const address = show.venue.address;
   // Name + address + city makes the maps search land on the building even
-  // when the street address alone is ambiguous.
+  // when the street address alone is ambiguous. Skip the city when the
+  // address already spells it out, so the query doesn't say it twice.
+  const city = show.venue.city;
+  const cityInAddress = !!address && !!city && address.toLowerCase().includes(city.toLowerCase());
   const query = address
-    ? [show.venue.name, address, show.venue.city].filter(Boolean).join(", ")
+    ? [show.venue.name, address, cityInAddress ? null : city].filter(Boolean).join(", ")
     : null;
   return {
     doorsTime: formatClock(show.doorsAt, tz),
