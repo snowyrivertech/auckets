@@ -564,6 +564,7 @@ grows into a real shipped catalog. But this is Cope's call; the questions below 
 **Consequences:**
 - Migration `0008_event_details_and_images` must be applied (Supabase MCP) before code that reads the columns is deployed, as with every migration.
 - The upload slice adds `BLOB_READ_WRITE_TOKEN` to `src/lib/env.ts` and the Vercel env.
+- *2026-12-15 update:* Vercel now connects Blob stores by store id plus a per-request OIDC token rather than a read-write token. Production uses the **public** store `auckets-app-blob-photos` via `BLOB_PHOTOS_STORE_ID`; the read-write token remains as the local-dev fallback. The store must be public: photos are shown directly on public pages and in link previews.
 - Link previews and the lineup can use the photo when there is one.
 
 ---
