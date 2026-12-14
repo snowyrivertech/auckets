@@ -36,6 +36,7 @@ import { auth } from "@clerk/nextjs/server";
 import { Menu } from "lucide-react";
 import Link from "next/link";
 
+import { BrandLogo } from "@/components/nav/BrandLogo";
 import { db } from "@/lib/db";
 import {
   listArtistMembershipsForUser,
@@ -84,14 +85,20 @@ export async function SiteNav() {
   ];
 
   return (
-    <header className="flex items-center justify-between border-b border-neutral-200 px-6 py-3">
+    <header
+      className="flex items-center justify-between border-b px-5 py-3 md:px-8"
+      style={{ borderColor: "var(--border)", background: "var(--paper)" }}
+    >
       {/* Logo is home: the dashboard when signed in, the marketing page when
           not. No separate "Dashboard" tab — the wordmark carries it. */}
       <Link
         href={userId ? "/dashboard" : "/"}
-        className="font-semibold tracking-tight"
+        aria-label="AUCKETS home"
+        // The design system underlines every <a>; the logo is a mark, not
+        // a text link, so it opts out.
+        style={{ borderBottom: "none" }}
       >
-        AUCKETS
+        <BrandLogo />
       </Link>
       <nav className="flex items-center gap-3">
         <SignedOut>

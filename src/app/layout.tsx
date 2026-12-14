@@ -7,6 +7,9 @@ import { SiteNav } from "@/components/nav/SiteNav";
 import { clerkAppearance } from "@/lib/clerk-appearance";
 import { env } from "@/lib/env";
 
+// Order matters: preflight first, then the design system + utilities.
+// See tailwind-base.css.
+import "./tailwind-base.css";
 import "./globals.css";
 
 // Brand faces, self-hosted via next/font (was a render-blocking Google
