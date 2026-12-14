@@ -37,7 +37,7 @@ export const PRIVACY_POLICY: LegalDoc = {
     {
       heading: "Your location",
       paragraphs: [
-        "To show your ticket's entry code, AUCKETS may ask your browser for your location so it can check you're near the venue. That check happens on your phone: your location is compared with the venue's and is not sent to us or stored. You can say no; door staff can still check you in by name and ID.",
+        "To show your ticket's entry code, AUCKETS may ask your browser for your location so it can check you're near the venue. That check happens on your phone: your location is compared with the venue's and is not sent to us or stored. You can say no, but the entry code is only shown once your phone confirms you're at the venue.",
       ],
     },
     {
@@ -66,7 +66,7 @@ export const PRIVACY_POLICY: LegalDoc = {
         "Authorities, when the law requires it or to protect people's safety.",
       ],
       review:
-        "Confirm exactly what artists can see about individual fans (names? emails? individual offer amounts?). The artist dashboard should match whatever this says.",
+        "Decided: artists see each attending fan's name, group size and seats; offer amounts only as totals. Today's dashboard matches (median and top offer, no names). The planned per-fan 'Fans' tab must follow this: no individual offer amounts, and if it shows email or phone, this section needs to say so.",
     },
     {
       heading: "Cookies",
@@ -77,10 +77,8 @@ export const PRIVACY_POLICY: LegalDoc = {
     {
       heading: "How long we keep it",
       paragraphs: [
-        "We keep your account for as long as you have it. Records of offers, seating decisions and payments are kept for [N] years, because we're required to keep financial records and because seating decisions are logged permanently so they can be audited. If you delete your account, we remove your profile and contact details and keep only what those records require.",
+        "We keep your account for as long as you have it. Records of offers, seating decisions and payments are kept for 7 years, because we're required to keep financial records and because seating decisions are logged permanently so they can be audited. If you delete your account, we remove your profile and contact details and keep only what those records require.",
       ],
-      review:
-        "Retention period needed (7 years is common for financial records). Note that allocation logs are append-only by design, so 'delete' means removing contact details, not the log entries.",
     },
     {
       heading: "Your choices and rights",
@@ -93,9 +91,8 @@ export const PRIVACY_POLICY: LegalDoc = {
     {
       heading: "Children",
       paragraphs: [
-        "AUCKETS is not for children under 13, and you must be 18 or older, or have a parent's permission and card, to make an offer.",
+        "AUCKETS is for adults. You must be 18 or older to create an account or make an offer, and we don't knowingly collect personal information from anyone under 18.",
       ],
-      review: "Confirm the minimum ages.",
     },
     {
       heading: "Security",

@@ -53,24 +53,22 @@ export const REFUND_POLICY: LegalDoc = {
       ],
       bullets: [
         "The show is cancelled: you get a full refund to your original card.",
-        "The show is moved to a new date: your seats carry over. If you can't make the new date, you can ask for a full refund within [N] days of the announcement.",
+        "The show is moved to a new date: your seats carry over. If you can't make the new date, you can ask for a full refund within 14 days of the announcement.",
         "We charged you by mistake (a duplicate charge, or the wrong amount): we refund the difference as soon as we find it or you tell us.",
       ],
       review:
-        "Cancellation and postponement terms are not decided anywhere in the docs. Proposed above: full refund on cancellation; seats carry over on a date change with a refund option for [N] days. Who bears card-processing costs on a refund (the artist payout, per the fee FAQ?) also needs a decision.",
+        "Decided: full refund on cancellation; seats carry over on a date change, with 14 days to ask for a refund instead. Still open: who bears card-processing costs on a refund (the artist payout, per the fee FAQ?).",
     },
     {
-      heading: "Reselling and passing on tickets",
+      heading: "Passing on tickets",
       paragraphs: [
-        "Tickets live in your AUCKETS account and can't be resold or transferred outside it. When resale opens inside AUCKETS, tickets will resell at no more than the price you paid, and you'll be refunded your original price when someone takes your seat.",
+        "Tickets live in your AUCKETS account and can't be resold or transferred.",
       ],
-      review:
-        "Resale (ADR-0014) isn't built. Confirm we want to promise the original-price cap publicly now, or drop the second sentence until it ships.",
     },
     {
       heading: "Getting help",
       paragraphs: [
-        `Questions about a hold, a charge or a refund: write to ${COMPANY.supportEmail} with the show and the email on your account. We reply within [N] business days.`,
+        `Questions about a hold, a charge or a refund: write to ${COMPANY.supportEmail} with the show and the email on your account. We reply within 2 business days.`,
         "Please contact us before disputing a charge with your bank. Most problems are faster to fix directly.",
       ],
     },

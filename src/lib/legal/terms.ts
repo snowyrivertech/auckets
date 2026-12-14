@@ -24,7 +24,7 @@ export const TERMS: LegalDoc = {
     {
       heading: "Your account",
       paragraphs: [
-        "You need an account to make an offer. Keep your sign-in details to yourself and tell us if you think someone else has used your account. One person, one account: creating extra accounts to make more than one offer on a show isn't allowed.",
+        "You must be 18 or older to create an account, and you need an account to make an offer. Keep your sign-in details to yourself and tell us if you think someone else has used your account. One person, one account: creating extra accounts to make more than one offer on a show isn't allowed.",
       ],
     },
     {
@@ -35,7 +35,7 @@ export const TERMS: LegalDoc = {
         "When you make an offer, you're agreeing to buy those tickets at that price if you get seats, and you authorise us to place a hold on your card and charge it when seats lock. How holds, charges and refunds work is set out in our Payments & refunds policy.",
       ],
       review:
-        "Confirm offers can't be withdrawn once made (the dashboard says raise-only; withdrawal isn't mentioned anywhere). Also confirm the tie-break rule we're comfortable describing publicly, if any.",
+        "Decided: offers are raise-only (price and group size can go up, never down) and can't be withdrawn. Still open: the tie-break rule we're comfortable describing publicly, if any.",
     },
     {
       heading: "Prices and fees",
@@ -46,8 +46,8 @@ export const TERMS: LegalDoc = {
     {
       heading: "Your tickets",
       paragraphs: [
-        "Tickets are shown in your AUCKETS account as an entry code that changes every minute, and may only display when you're near the venue. Screenshots and printouts won't work at the door. If your phone dies or you can't share your location, door staff can check you in with your name and photo ID.",
-        "Tickets are for you and your group. They can't be resold or transferred outside AUCKETS. When resale opens inside AUCKETS, tickets will resell for no more than their original price.",
+        "Tickets are shown in your AUCKETS account as an entry code that changes every minute, and may only display when you're near the venue. Screenshots and printouts won't work at the door, so bring a charged phone.",
+        "Tickets are for you and your group. They can't be resold or transferred.",
       ],
     },
     {
