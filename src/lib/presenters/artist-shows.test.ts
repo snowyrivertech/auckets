@@ -35,6 +35,8 @@ function makeSummary(overrides: Partial<ShowSummary> = {}): ShowSummary {
     artistName: "Citizen Cope",
     venueName: "Cope's place",
     venueCity: "Brooklyn, NY",
+    showImageUrl: null,
+    artistImageUrl: null,
     ...overrides,
   };
 }

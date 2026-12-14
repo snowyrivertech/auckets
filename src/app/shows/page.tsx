@@ -15,7 +15,7 @@
 // marked. Truly unannounced ('draft') shows are intentionally excluded.
 //
 // No user context here (the page is public), so presentShowSummary is called
-// without an offer — ShowRow then renders the show identity + status with no
+// without an offer — the card then renders the show identity + status with no
 // "your offer" badge, and links to the show page.
 
 import { auth } from "@clerk/nextjs/server";
@@ -24,7 +24,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { listOpenShows } from "@/lib/db/repositories";
 import { DEFAULT_TZ, presentShowSummary } from "@/lib/presenters";
-import { ShowRow } from "@/components/dashboard/ShowRow";
+import { ShowPosterCard } from "@/components/show/ShowPosterCard";
 
 export const dynamic = "force-dynamic";
 
@@ -35,14 +35,18 @@ export default async function ShowsIndexPage() {
 
   const now = new Date();
   const summaries = await listOpenShows(db);
-  const shows = summaries.map((s) => presentShowSummary(s, now, DEFAULT_TZ));
+  // Poster image per show: its own, else the artist's (ADR-0022).
+  const shows = summaries.map((s) => ({
+    view: presentShowSummary(s, now, DEFAULT_TZ),
+    imageUrl: s.showImageUrl ?? s.artistImageUrl,
+  }));
 
   return (
     <main
       className="min-h-[calc(100vh-57px)]"
       style={{ background: "var(--paper)" }}
     >
-      <div className="mx-auto max-w-[960px] px-4 py-10 md:px-8">
+      <div className="mx-auto max-w-[1080px] px-4 py-10 md:px-8">
         <header className="mb-8">
           <h1
             className="font-display"
@@ -75,9 +79,9 @@ export default async function ShowsIndexPage() {
             </p>
           </div>
         ) : (
-          <div className="flex flex-col gap-3">
-            {shows.map((show) => (
-              <ShowRow key={show.id} show={show} />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {shows.map(({ view, imageUrl }) => (
+              <ShowPosterCard key={view.id} show={view} imageUrl={imageUrl} />
             ))}
           </div>
         )}

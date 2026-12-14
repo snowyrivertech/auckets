@@ -63,6 +63,9 @@ export type ShowSummary = {
   artistName: Artist["name"];
   venueName: Venue["name"];
   venueCity: Venue["city"];
+  // Photos for the lineup's poster cards (ADR-0022); null until uploaded.
+  showImageUrl: Show["imageUrl"];
+  artistImageUrl: Artist["imageUrl"];
 };
 
 export async function getShowById(
@@ -110,6 +113,8 @@ const SHOW_SUMMARY_SELECTION = {
   artistName: artists.name,
   venueName: venues.name,
   venueCity: venues.city,
+  showImageUrl: shows.imageUrl,
+  artistImageUrl: artists.imageUrl,
 } as const;
 
 // shows.activeRowIds is jsonb (unknown). The schema stores it as a
