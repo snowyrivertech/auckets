@@ -10,6 +10,16 @@ const nextConfig = {
       { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
     ],
   },
+  // The per-show link-preview image renders on request and reads its font
+  // from disk. Vercel only ships files the build can trace from imports, and
+  // a path built with process.cwd() isn't traceable, so without this the
+  // live function can't find the font and every show preview 500s. (The
+  // homepage preview is unaffected: it's rendered once at build time.)
+  experimental: {
+    outputFileTracingIncludes: {
+      "/shows/[showId]/opengraph-image": ["./src/app/_brand/*.ttf"],
+    },
+  },
   async redirects() {
     return [
       // UI-3 copy pack: the fan offer-history page moved from /my-bids to
